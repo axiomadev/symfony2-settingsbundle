@@ -7,8 +7,9 @@ Documentation
 -------------
 
 This bundle uses Doctrine array cache to cache settings.
-
+```
 Main services:
+
 
    axioma.settings.admin.settings:
       class: Axioma\SettingsBundle\Admin\SettingsAdmin
