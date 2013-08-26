@@ -10,6 +10,11 @@ This bundle uses Doctrine array cache to cache settings.
 ```
 Main services:
 
+    axioma.settings.cache_provider:
+        class: Doctrine\Common\Cache\ArrayCache
+        calls:
+            - [setNamespace, ['settings']]
+```
 
    axioma.settings.admin.settings:
       class: Axioma\SettingsBundle\Admin\SettingsAdmin
