@@ -8,9 +8,6 @@ Documentation
 
 This bundle uses Doctrine array cache to cache settings.
 
-
-Admin service:
-
    axioma.settings.admin.settings:
       class: Axioma\SettingsBundle\Admin\SettingsAdmin
       tags:
@@ -24,6 +21,12 @@ Admin service:
 
 
 Main services:
+
+    axioma.settings.cache_provider:
+        class: Doctrine\Common\Cache\ArrayCache
+        calls:
+            - [setNamespace, ['settings']]
+```
 
     axioma.settings.cache_provider:
         class: Doctrine\Common\Cache\ArrayCache
