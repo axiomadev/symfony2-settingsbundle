@@ -19,11 +19,12 @@ Admin service:
 ```
 
 Main services:
-```
+
     axioma.settings.cache_provider:
         class: Doctrine\Common\Cache\ArrayCache
         calls:
             - [setNamespace, ['settings']]
+```
 
     axioma.settings:
         class: Axioma\SettingsBundle\Core\SettingsLoader
