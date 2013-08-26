@@ -17,6 +17,11 @@ Admin service:
         - { name: sonata.admin, manager_type: orm, group: Services, label: Settings }
       arguments: [null, Axioma\Entity\Settings, SonataAdminBundle:CRUD]
 ```
+    axioma.settings:
+        class: Axioma\SettingsBundle\Core\SettingsLoader
+        arguments: [@doctrine.orm.default_entity_manager, @axioma.settings.cache_provider]
+```
+
 
 Main services:
 
