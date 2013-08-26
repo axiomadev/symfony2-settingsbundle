@@ -10,7 +10,7 @@ This bundle uses Doctrine array cache to cache settings.
 
 
 Admin service:
-```
+
    axioma.settings.admin.settings:
       class: Axioma\SettingsBundle\Admin\SettingsAdmin
       tags:
