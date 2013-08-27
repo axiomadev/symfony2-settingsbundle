@@ -1,9 +1,0 @@
-services:
-    axioma.settings.cache_provider:
-        class: Doctrine\Common\Cache\ArrayCache
-        calls:
-            - [setNamespace, ['settings']]
-
-    axioma.settings:
-        class: Axioma\SettingsBundle\Core\SettingsLoader
-        arguments: [@doctrine.orm.default_entity_manager, @axioma.settings.cache_provider]
