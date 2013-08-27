@@ -10,11 +10,11 @@ use Sonata\AdminBundle\Form\FormMapper;
 /**
  * Setting administer
  */
-class SettingAdmin extends Admin
+class SettingsAdmin extends Admin
 {
-    protected $baseRouteName = 'setting';
-    protected $baseRoutePattern = 'setting';
-    protected $classnameLabel = 'setting';
+    protected $baseRouteName = 'settings';
+    protected $baseRoutePattern = 'settings';
+    protected $classnameLabel = 'settings';
 
     /**
      * Get administer icon
