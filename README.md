@@ -8,9 +8,11 @@ Documentation
 
 This bundle uses Doctrine array cache to cache settings.
 
+Main services:
 
-Admin service:
+
 ```
+
    axioma.settings.admin.settings:
       class: Axioma\SettingsBundle\Admin\SettingsAdmin
       tags:
@@ -18,12 +20,11 @@ Admin service:
       arguments: [null, Axioma\Entity\Settings, SonataAdminBundle:CRUD]
 ```
 
-Main services:
-```
     axioma.settings.cache_provider:
         class: Doctrine\Common\Cache\ArrayCache
         calls:
             - [setNamespace, ['settings']]
+```
 
     axioma.settings:
         class: Axioma\SettingsBundle\Core\SettingsLoader
