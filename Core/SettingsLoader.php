@@ -67,7 +67,7 @@ class SettingsLoader
         } else {
             // Load from database storage
             /** @var $value \Axioma\Entity\Setting */
-            $value = $this->em->getRepository('Axioma\Entity\Setting')
+            $value = $this->em->getRepository('Axioma\SettingsBundle\Entity\Setting')
                 ->findOneBy(array('key' => $key));
 
             if ($value) {
