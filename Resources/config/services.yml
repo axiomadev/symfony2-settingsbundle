@@ -12,4 +12,4 @@ services:
         class: Axioma\SettingsBundle\Admin\SettingsAdmin
         tags:
           - { name: sonata.admin, manager_type: orm, group: Сервисы, label: Настройки }
-        arguments: [null, Axioma\SettingsBundle\Entity\Settings, SonataAdminBundle:CRUD]
+        arguments: [null, Axioma\SettingsBundle\Entity\Setting, SonataAdminBundle:CRUD]
