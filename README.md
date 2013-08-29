@@ -23,11 +23,11 @@ Installation
 
 
     - Add line to the block "require":
-        "axioma/ticket-bundle": "dev-master"
+        "axioma/settings-bundle": "dev-master"
 
     - Add block "repositories" if not exists or add line to existing:
         "repositories":{
-            "axioma/ticket-bundle":{ "type":"git", "url":"git@lab.axioma.lv:symfony2/settingsbundle.git" }
+            "axioma/settings-bundle":{ "type":"git", "url":"git@lab.axioma.lv:symfony2/settingsbundle.git" }
         },
 
     - Run composer install
