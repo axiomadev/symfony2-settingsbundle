@@ -16,14 +16,9 @@ class SettingsAdmin extends Admin
     protected $baseRoutePattern = 'settings';
     protected $classnameLabel = 'settings';
 
-    /**
-     * Get administer icon
-     *
-     * @return string
-     */
     public function getIcon()
     {
-        return 'settings.png';
+        return 'bundles/settings/icons/settings.png';
     }
 
     /**
@@ -47,26 +42,41 @@ class SettingsAdmin extends Admin
     protected function configureListFields(ListMapper $listMapper)
     {
         $listMapper
-            ->add('key', null, array(
-                'label' => 'Key',
-                'sortable' => false
-            ))
-            ->add('value', null, array(
-                'label' => 'Value',
-                'sortable' => false
-            ))
-            ->add('description', null, array(
-                'label' => 'Description',
-                'sortable' => false
-            ))
-            ->add('_action', '_action', array(
-                'label' => 'Actions',
-                'actions' => array(
-                    'edit' => array(),
-                    'delete' => array()
+            ->add(
+                'key',
+                null,
+                array(
+                    'label' => 'Key',
+                    'sortable' => false
                 )
-            ))
-        ;
+            )
+            ->add(
+                'value',
+                null,
+                array(
+                    'label' => 'Value',
+                    'sortable' => false
+                )
+            )
+            ->add(
+                'description',
+                null,
+                array(
+                    'label' => 'Description',
+                    'sortable' => false
+                )
+            )
+            ->add(
+                '_action',
+                '_action',
+                array(
+                    'label' => 'Actions',
+                    'actions' => array(
+                        'edit' => array(),
+                        'delete' => array()
+                    )
+                )
+            );
     }
 
     /**
@@ -75,17 +85,28 @@ class SettingsAdmin extends Admin
     protected function configureFormFields(FormMapper $formMapper)
     {
         $formMapper
-            ->add('key', null, array(
-                'label' => 'Key'
-            ))
-            ->add('value', null, array(
-                'label' => 'Value',
-            ))
-            ->add('description', null, array(
-                'label' => 'Description',
-                'required' => false
-            ))
-        ;
+            ->add(
+                'key',
+                null,
+                array(
+                    'label' => 'Key'
+                )
+            )
+            ->add(
+                'value',
+                null,
+                array(
+                    'label' => 'Value',
+                )
+            )
+            ->add(
+                'description',
+                null,
+                array(
+                    'label' => 'Description',
+                    'required' => false
+                )
+            );
     }
 
     /**
