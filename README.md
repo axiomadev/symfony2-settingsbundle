@@ -7,10 +7,6 @@ Documentation
 -------------
 
 This bundle uses Doctrine array cache to cache settings.
-Axioma Ticket Bundle
-======================
-
-The Bundle adds simple ticket system to your application.
 
 Features
 -------------
@@ -23,7 +19,7 @@ Installation
     1. Download SettingsBundle via composer
     2. Enable the Bundle
     3. Update database schema
-    64. Install assets
+    4. Install assets
 
 
     - Add line to the block "require":
@@ -47,5 +43,3 @@ Installation
         
     - Use it
         $container->get('axioma.settings')->get('keyword', $defaultValue);
-
-    Example for testing purposes available here: http://lab.axioma.lv/symfony2/ticketbundle/wikis/fixtures
