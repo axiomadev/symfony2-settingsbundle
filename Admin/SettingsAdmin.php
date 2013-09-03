@@ -46,7 +46,6 @@ class SettingsAdmin extends Admin
                 'key',
                 null,
                 array(
-                    'label' => 'Key',
                     'sortable' => false
                 )
             )
@@ -54,7 +53,6 @@ class SettingsAdmin extends Admin
                 'value',
                 null,
                 array(
-                    'label' => 'Value',
                     'sortable' => false
                 )
             )
@@ -62,7 +60,6 @@ class SettingsAdmin extends Admin
                 'description',
                 null,
                 array(
-                    'label' => 'Description',
                     'sortable' => false
                 )
             )
@@ -70,7 +67,6 @@ class SettingsAdmin extends Admin
                 '_action',
                 '_action',
                 array(
-                    'label' => 'Actions',
                     'actions' => array(
                         'edit' => array(),
                         'delete' => array()
@@ -85,28 +81,10 @@ class SettingsAdmin extends Admin
     protected function configureFormFields(FormMapper $formMapper)
     {
         $formMapper
-            ->add(
-                'key',
-                null,
-                array(
-                    'label' => 'Key'
-                )
-            )
-            ->add(
-                'value',
-                null,
-                array(
-                    'label' => 'Value',
-                )
-            )
-            ->add(
-                'description',
-                null,
-                array(
-                    'label' => 'Description',
-                    'required' => false
-                )
-            );
+            ->add('key')
+            ->add('value')
+            ->add('description', null, array('required' => false))
+        ;
     }
 
     /**
