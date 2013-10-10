@@ -2,9 +2,9 @@
 
 namespace Axioma\SettingsBundle\Core;
 
-use Doctrine\Common\Persistence\ObjectManager;
-use Symfony\Component\DependencyInjection\ContainerInterface;
+use Doctrine\ORM\EntityManager;
 use Doctrine\Common\Cache\Cache;
+use Axioma\Entity\Setting;
 
 /**
  * Settings loader
@@ -19,9 +19,9 @@ class SettingsLoader
     const DEFAULT_LIFE_TIME = 3600;
 
     /**
-     * @var ObjectManager
+     * @var EntityManager
      */
-    protected $om;
+    protected $em;
 
     /**
      * @var Cache
@@ -29,31 +29,15 @@ class SettingsLoader
     protected $cacheProvider;
 
     /**
-     * @var string
-     */
-    protected $class;
-
-    /**
-     * @var ContainerInterface
-     */
-    protected $container;
-
-    /**
      * Construct
      *
-     * @param ContainerInterface $container
-     * @param string $managerType
+     * @param EntityManager $em
      * @param Cache $cacheProvider
-     * @param string $class
      */
-    public function __construct(ContainerInterface $container, $managerType, Cache $cacheProvider, $class)
+    public function __construct(EntityManager $em, Cache $cacheProvider)
     {
-        $this->container = $container;
-        $managerService = ($managerType == 'odm') ? 'doctrine_mongodb' : 'doctrine';
-
-        $this->om = $this->container->get($managerService)->getManager();
+        $this->em = $em;
         $this->cacheProvider = $cacheProvider;
-        $this->class = $class;
     }
 
     /**
@@ -82,8 +66,8 @@ class SettingsLoader
             return $this->cacheProvider->fetch($key);
         } else {
             // Load from database storage
-
-            $value = $this->om->getRepository($this->class)
+            /** @var $value \Axioma\Entity\Setting */
+            $value = $this->em->getRepository('Axioma\SettingsBundle\Entity\Setting')
                 ->findOneBy(array('key' => $key));
 
             if ($value) {

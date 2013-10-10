@@ -1,7 +1,3 @@
-parameters:
-    axioma.settings.class: Axioma\SettingsBundle\Entity\Setting
-    axioma.settings.manager_type: orm
-
 services:
     axioma.settings.cache_provider:
         class: Doctrine\Common\Cache\ArrayCache
@@ -10,7 +6,7 @@ services:
 
     axioma.settings:
         class: Axioma\SettingsBundle\Core\SettingsLoader
-        arguments: [@service_container, %axioma.settings.manager_type%, @axioma.settings.cache_provider, %axioma.settings.class%]
+        arguments: [@doctrine.orm.default_entity_manager, @axioma.settings.cache_provider]
 
     axioma.settings.admin.settings:
         class: Axioma\SettingsBundle\Admin\SettingsAdmin
