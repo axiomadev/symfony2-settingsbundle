@@ -95,7 +95,7 @@ class SettingsAdmin extends Admin
         /** @var $object \Axioma\Entity\Setting */
         $this->getConfigurationPool()
             ->getContainer()
-            ->get('settings')
+            ->get('axioma.settings')
             ->remove($object->getKey());
     }
 }
