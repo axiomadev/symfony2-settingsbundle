@@ -1,6 +1,6 @@
 <?php
 
-namespace Axioma\SettingBundle\Twig;
+namespace Axioma\SettingsBundle\Twig;
 
 use Axioma\SettingsBundle\Core\SettingsLoader;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -55,7 +55,7 @@ class CoreExtension extends \Twig_Extension
      */
     public function getSetting($key, $default = null)
     {
-        return $this->container->get('settings')->get($key, $default);
+        return $this->container->get('axioma.settings')->get($key, $default);
     }
 
 
