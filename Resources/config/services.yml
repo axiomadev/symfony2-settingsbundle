@@ -1,6 +1,8 @@
 parameters:
     axioma.settings.class: Axioma\SettingsBundle\Entity\Setting
     axioma.settings.manager_type: orm
+    axioma.settings.admin.group: 'Настройки'
+    axioma.settings.admin.label: 'Сервисы'
 
 services:
     axioma.settings.cache_provider:
@@ -15,7 +17,7 @@ services:
     axioma.settings.admin.settings:
         class: Axioma\SettingsBundle\Admin\SettingsAdmin
         tags:
-          - { name: sonata.admin, manager_type: orm, group: Сервисы, label: Настройки }
+          - { name: sonata.admin, manager_type: orm, group: %axioma.settings.admin.group%, label: %axioma.settings.admin.label% }
         arguments: [null, Axioma\SettingsBundle\Entity\Setting, SonataAdminBundle:CRUD]
 
     axioma.settings.twig.core_extension:
