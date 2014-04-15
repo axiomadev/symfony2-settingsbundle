@@ -1,8 +1,8 @@
 parameters:
     axioma.settings.class: Axioma\SettingsBundle\Entity\Setting
     axioma.settings.manager_type: orm
-    axioma.settings.admin.group: 'Настройки'
-    axioma.settings.admin.label: 'Сервисы'
+    axioma.settings.admin.group: 'Сервисы'
+    axioma.settings.admin.label: 'Настройки'
 
 services:
     axioma.settings.cache_provider:
