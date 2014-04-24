@@ -39,7 +39,7 @@ Installation
         php app/console doctrine:schema:update --force
 
     - Install new assets:
-        php app/console assets:publish web --symlink
+        php app/console assets:install web --symlink
         
     - Use it
         $container->get('axioma.settings')->get('keyword', $defaultValue);
