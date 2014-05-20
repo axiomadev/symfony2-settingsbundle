@@ -102,10 +102,13 @@ Available drivers: https://doctrine-orm.readthedocs.org/en/latest/reference/cach
 You can use it in two ways. Directly from container or using twig extension.
 
 Container:
+
 ```php
     $this->get('axioma.settings')->get('keywordFromDatabase', $defaultValue);
 ```
+
 Twig:
+
 ```twig
     {{ get_setting('keywordFromDatabase', defaultValue) }}
 ```
