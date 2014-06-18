@@ -1,8 +1,13 @@
 parameters:
     axioma.settings.class: Axioma\SettingsBundle\Entity\Setting
     axioma.settings.manager_type: orm
-    axioma.settings.admin.group: 'Настройки'
-    axioma.settings.admin.label: 'Сервисы'
+    axioma.settings.admin.group: Настройки
+    axioma.settings.admin.label: Сервисы
+    axioma.settings.types:
+        text: Текст
+        file: Файл
+        select: Выпадающий список
+    axioma.settings.select_allow_add: false
 
 services:
     axioma.settings.cache_provider:

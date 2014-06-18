@@ -83,13 +83,23 @@ class SettingsLoader
         } else {
             // Load from database storage
 
-            $value = $this->om->getRepository($this->class)
+            $setting = $this->om->getRepository($this->class)
                 ->findOneBy(array('key' => $key));
 
-            if ($value) {
-                // Save value to cache storage
-                $this->save($key, $value->getValue());
-                return $value->getValue();
+            if ($setting) {
+                $value = $setting->getValue();
+
+                if ($setting->getType() == 'file') {
+                    $value = $setting->getWebPath();
+                }
+
+                if ($setting->getType() == 'select') {
+                    $val = json_decode($setting->getValue(), true);
+                    $value = $val['chosen_option'] ? array_shift($val['chosen_option']) : '';
+                }
+
+                $this->save($key, $value);
+                return $value;
             }
         }
 
@@ -129,4 +139,56 @@ class SettingsLoader
 
         return true;
     }
+
+    /**
+     * @return mixed
+     */
+    public function getTypes()
+    {
+        $types = $this->container->getParameter('axioma.settings.types');
+
+        return $types;
+    }
+
+
+    /**
+     * @param $setting
+     * @return mixed
+     * @throws \Exception
+     */
+    public function getChoices($setting)
+    {
+        $result = array();
+
+        if ($setting->getType() == 'select' && $setting->getValue()) {
+            $value = json_decode($setting->getValue(), true);
+
+            $result = $value['options'];
+        }
+
+        return $result;
+    }
+
+    /**
+     * @param $setting
+     * @return mixed
+     * @throws \Exception
+     */
+    public function getChosenOption($setting)
+    {
+        $val = '';
+
+        if ($setting->getType() == 'select' && $setting->getValue()) {
+            $value = json_decode($setting->getValue(), true);
+            $value = $value['chosen_option'];
+
+            if ($value) {
+                $val = key($value);
+            }
+        }
+
+        return $val;
+    }
+
+
 }

@@ -40,6 +40,16 @@ Installation
 
     - Install new assets:
         php app/console assets:publish web --symlink
+
+    - Set parameter 'axioma.settings.select_allow_add' to true (default = false) if allow adding for select setting is needed
+
+    - Example of fixtures in FixtureExample/LoadSetting.php (notice: if you want to use 'file' setting then files should be in 'web/uploads/settings' folder)
         
     - Use it
-        $container->get('axioma.settings')->get('keyword', $defaultValue);
+        In php $container->get('axioma.settings')->get('keyword', $defaultValue);
+        In twig {{ get_setting('keyword', defaultValue) }}
+
+        It will return:
+            - For text type: value
+            - For select type: text of chosen option
+            - For file: web path of file (i.e uploads/setting/filename.jpg)

@@ -2,6 +2,7 @@
 
 namespace Axioma\SettingsBundle\Admin;
 
+use Axioma\SettingsBundle\EventListener\Doctrine\SettingsFormListener;
 use Sonata\AdminBundle\Admin\Admin;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
@@ -19,6 +20,18 @@ class SettingsAdmin extends Admin
     public function getIcon()
     {
         return 'bundles/settings/icons/settings.png';
+    }
+
+    public function getTemplate($name)
+    {
+        switch ($name) {
+            case 'edit':
+                return 'SettingsBundle:Setting:edit.html.twig';
+                break;
+            default:
+                return parent::getTemplate($name);
+                break;
+        }
     }
 
     /**
@@ -46,6 +59,7 @@ class SettingsAdmin extends Admin
                 'key',
                 null,
                 array(
+                    'label' => 'axioma.settings.key',
                     'sortable' => false
                 )
             )
@@ -53,13 +67,16 @@ class SettingsAdmin extends Admin
                 'value',
                 null,
                 array(
-                    'sortable' => false
+                    'label' => 'axioma.settings.value',
+                    'sortable' => false,
+                    'template' => 'SettingsBundle:Setting:value.html.twig'
                 )
             )
             ->add(
                 'description',
                 null,
                 array(
+                    'label' => 'axioma.settings.description',
                     'sortable' => false
                 )
             )
@@ -80,11 +97,142 @@ class SettingsAdmin extends Admin
      */
     protected function configureFormFields(FormMapper $formMapper)
     {
+        $container = $this->getConfigurationPool()->getContainer();
+        $allowAdd = $container->getParameter('axioma.settings.select_allow_add');
+        $settingsService = $container->get('axioma.settings');
+        $subject = $this->getSubject();
+
+        $types = $settingsService->getTypes();
+        if (!$subject->getId() && $allowAdd !== true) {
+            unset($types['select']);
+        }
+
+        if ($subject->getId()) {
+            $types = array($subject->getType() => $types[$subject->getType()]);
+        }
+
         $formMapper
-            ->add('key')
-            ->add('value')
-            ->add('description', null, array('required' => false))
+            ->add(
+                'key',
+                null,
+                array(
+                    'label' => 'axioma.settings.key'
+                )
+            )
+            ->add(
+                'type',
+                'choice',
+                array(
+                    'label' => 'axioma.settings.type',
+                    'choices' => $types,
+                    'read_only' => (bool) $subject->getId(),
+                    'attr' => array(
+                        'class' => 'settings-type'
+                    )
+                )
+            )
+            ->add(
+                'text',
+                'text',
+                array(
+                    'label' => 'axioma.settings.text',
+                    'mapped' => false,
+                    'required' => false,
+                    'data' => $subject->getId() && $subject->getType() == 'text' ? $subject->getValue() : '',
+                    'attr' => array(
+                        'class' => 'settings-text',
+                    )
+                )
+            )
+            ->add(
+                'file',
+                'file',
+                array(
+                    'label' => 'axioma.settings.file',
+                    'required' => false,
+                    'attr' => array(
+                        'class' => 'settings-file'
+                    )
+                )
+            )
         ;
+
+        if ($allowAdd === true || $subject->getId()) {
+            $allowAddClass = $allowAdd === true ? 'select-allow-add' : '';
+            $formMapper
+                ->add(
+                    'choice',
+                    'choice',
+                    array(
+                        'label' => 'axioma.settings.choice',
+                        'mapped' => false,
+                        'required' => false,
+                        'attr' => array(
+                            'class' => 'settings-choice '.$allowAddClass
+                        ),
+                        'choices' => $settingsService->getChoices($this->getSubject()),
+                        'data' => $settingsService->getChosenOption($this->getSubject())
+                    )
+                )
+            ;
+
+            if ($allowAdd === true) {
+                $formMapper
+                    ->add(
+                        'additional_choices',
+                        'hidden',
+                        array(
+                            'mapped' => false,
+                            'attr' => array(
+                                'class' => 'settings-additional-choices'
+                            )
+                        )
+                    )
+                ;
+            }
+        }
+
+        $formMapper
+            ->add(
+                'description',
+                null,
+                array(
+                    'label' => 'axioma.settings.description',
+                    'required' => false
+                )
+            )
+        ;
+
+        $factory = $formMapper->getFormBuilder()->getFormFactory();
+        $formMapper->getFormBuilder()->addEventSubscriber(new SettingsFormListener($factory, $settingsService, $subject));
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function prePersist($object)
+    {
+        $data = $this->getRequest()->request->all();
+        $data = array_shift($data);
+
+        $settingsService = $this->getConfigurationPool()->getContainer()->get('axioma.settings');
+
+        if ($data['type'] == 'text' && $data['text']) {
+            $object->setValue($data['text']);
+        }
+
+        if ($data['type'] == 'select' && $data['choice']) {
+            $choices = array_merge($settingsService->getChoices($object), json_decode($data['additional_choices'], true));
+            $chosenOption = array($data['choice'] => $choices[$data['choice']]);
+            $object->setValue(
+                json_encode(
+                    array(
+                        'options' => $choices,
+                        'chosen_option' => $chosenOption
+                    )
+                )
+            );
+        }
     }
 
     /**
@@ -92,6 +240,41 @@ class SettingsAdmin extends Admin
      */
     public function preUpdate($object)
     {
+        $settingsService = $this->getConfigurationPool()->getContainer()->get('axioma.settings');
+
+        $data = $this->getRequest()->request->all();
+        $data = array_shift($data);
+
+        if ($object->getPath() && $data['type'] != 'file') {
+            $object->removeUpload();
+            $object->setPath(null);
+        }
+
+        if ($data['type'] == 'text') {
+            $object->setValue($data['text']);
+        }
+
+        if ($data['type'] == 'select') {
+            $choices = $settingsService->getChoices($object);
+            if (array_key_exists('additional_choices', $data) && $data['additional_choices']) {
+                $choices = array_merge($choices, json_decode($data['additional_choices'], true));
+            }
+
+            $chosenOption = $data['choice'] ? array($data['choice'] => $choices[$data['choice']]) : '';
+            $object->setValue(
+                json_encode(
+                    array(
+                        'options' => $choices,
+                        'chosen_option' => $chosenOption
+                    )
+                )
+            );
+        }
+
+        if ($data['type'] == 'file') {
+            $object->setValue(null);
+        }
+
         /** @var $object \Axioma\Entity\Setting */
         $this->getConfigurationPool()
             ->getContainer()
