@@ -128,3 +128,8 @@ Twig:
         - For text type: value
         - For select type: text of chosen option
         - For file: web path of file (i.e uploads/setting/filename.jpg)
+        
+Warning
+-------------
+
+- When use fixtures or create new record do not use 0 as key ( start from 1 and >1 ), because json_encode strip zero key and record will crashed
