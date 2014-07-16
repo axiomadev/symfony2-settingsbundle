@@ -32,6 +32,7 @@ class CoreExtension extends \Twig_Extension
     public function getFunctions()
     {
         return array(
+            'get_select_setting' => new \Twig_Function_Method($this, 'getSelectSetting'),
             'get_setting' => new \Twig_Function_Method($this, 'getSetting')
         );
     }
@@ -46,16 +47,22 @@ class CoreExtension extends \Twig_Extension
         );
     }
 
+    public function getSelectSetting($key, $default = null)
+    {
+        return $this->container->get('axioma.settings')->get($key, $default, true);
+    }
+
     /**
      * Get setting
      *
      * @param string $key
-     * @param mixed $default
+     * @param mixed  $default
+     *
      * @return mixed
      */
     public function getSetting($key, $default = null)
     {
-        return $this->container->get('axioma.settings')->get($key, $default);
+        return $this->container->get('axioma.settings')->get($key, $default, false);
     }
 
 

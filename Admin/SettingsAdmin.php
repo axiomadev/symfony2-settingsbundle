@@ -7,6 +7,7 @@ use Sonata\AdminBundle\Admin\Admin;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
 use Sonata\AdminBundle\Form\FormMapper;
+use Sonata\AdminBundle\Route\RouteCollection;
 
 /**
  * Setting administer
@@ -59,7 +60,7 @@ class SettingsAdmin extends Admin
                 'key',
                 null,
                 array(
-                    'label' => 'axioma.settings.key',
+                    'label' => 'admin.Settings.key',
                     'sortable' => false
                 )
             )
@@ -67,7 +68,7 @@ class SettingsAdmin extends Admin
                 'value',
                 null,
                 array(
-                    'label' => 'axioma.settings.value',
+                    'label' => 'admin.Settings.value',
                     'sortable' => false,
                     'template' => 'SettingsBundle:Setting:value.html.twig'
                 )
@@ -76,7 +77,7 @@ class SettingsAdmin extends Admin
                 'description',
                 null,
                 array(
-                    'label' => 'axioma.settings.description',
+                    'label' => 'admin.Settings.description',
                     'sortable' => false
                 )
             )
@@ -116,14 +117,14 @@ class SettingsAdmin extends Admin
                 'key',
                 null,
                 array(
-                    'label' => 'axioma.settings.key'
+                    'label' => 'admin.Settings.key'
                 )
             )
             ->add(
                 'type',
                 'choice',
                 array(
-                    'label' => 'axioma.settings.type',
+                    'label' => 'admin.Settings.type',
                     'choices' => $types,
                     'read_only' => (bool) $subject->getId(),
                     'attr' => array(
@@ -135,7 +136,7 @@ class SettingsAdmin extends Admin
                 'text',
                 'text',
                 array(
-                    'label' => 'axioma.settings.text',
+                    'label' => 'admin.Settings.text',
                     'mapped' => false,
                     'required' => false,
                     'data' => $subject->getId() && $subject->getType() == 'text' ? $subject->getValue() : '',
@@ -148,14 +149,13 @@ class SettingsAdmin extends Admin
                 'file',
                 'file',
                 array(
-                    'label' => 'axioma.settings.file',
+                    'label' => 'admin.Settings.file',
                     'required' => false,
                     'attr' => array(
                         'class' => 'settings-file'
                     )
                 )
-            )
-        ;
+            );
 
         if ($allowAdd === true || $subject->getId()) {
             $allowAddClass = $allowAdd === true ? 'select-allow-add' : '';
@@ -164,17 +164,16 @@ class SettingsAdmin extends Admin
                     'choice',
                     'choice',
                     array(
-                        'label' => 'axioma.settings.choice',
+                        'label' => 'admin.Settings.choice',
                         'mapped' => false,
                         'required' => false,
                         'attr' => array(
-                            'class' => 'settings-choice '.$allowAddClass
+                            'class' => 'settings-choice ' . $allowAddClass
                         ),
                         'choices' => $settingsService->getChoices($this->getSubject()),
                         'data' => $settingsService->getChosenOption($this->getSubject())
                     )
-                )
-            ;
+                );
 
             if ($allowAdd === true) {
                 $formMapper
@@ -182,13 +181,13 @@ class SettingsAdmin extends Admin
                         'additional_choices',
                         'hidden',
                         array(
+                            'label' => 'admin.Settings.additionalChoices',
                             'mapped' => false,
                             'attr' => array(
                                 'class' => 'settings-additional-choices'
                             )
                         )
-                    )
-                ;
+                    );
             }
         }
 
@@ -197,14 +196,15 @@ class SettingsAdmin extends Admin
                 'description',
                 null,
                 array(
-                    'label' => 'axioma.settings.description',
+                    'label' => 'admin.Settings.description',
                     'required' => false
                 )
-            )
-        ;
+            );
 
         $factory = $formMapper->getFormBuilder()->getFormFactory();
-        $formMapper->getFormBuilder()->addEventSubscriber(new SettingsFormListener($factory, $settingsService, $subject));
+        $formMapper->getFormBuilder()->addEventSubscriber(
+            new SettingsFormListener($factory, $settingsService, $subject)
+        );
     }
 
     /**
@@ -222,7 +222,10 @@ class SettingsAdmin extends Admin
         }
 
         if ($data['type'] == 'select' && $data['choice']) {
-            $choices = array_merge($settingsService->getChoices($object), json_decode($data['additional_choices'], true));
+            $choices = array_merge(
+                $settingsService->getChoices($object),
+                json_decode($data['additional_choices'], true)
+            );
             $chosenOption = array($data['choice'] => $choices[$data['choice']]);
             $object->setValue(
                 json_encode(
@@ -280,5 +283,15 @@ class SettingsAdmin extends Admin
             ->getContainer()
             ->get('axioma.settings')
             ->remove($object->getKey());
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    protected function configureRoutes(RouteCollection $collection)
+    {
+        if ($this->getConfigurationPool()->getContainer()->getParameter('axioma.settings.disable_create_new_action')) {
+            $collection->remove('create');
+        }
     }
 }

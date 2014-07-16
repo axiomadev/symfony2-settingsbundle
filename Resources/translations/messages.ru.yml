@@ -1,4 +1,8 @@
-'Key': Ключ
-'Value': Значение
-'Description': Описание
-'Actions': Действия
+admin.Settings.key: 'Ключ'
+admin.Settings.value: 'Значение'
+admin.Settings.description: 'Описание'
+admin.Settings.type: 'Тип'
+admin.Settings.text: 'Значение'
+admin.Settings.file: 'Файл'
+admin.Settings.choice: 'Список'
+admin.Settings.additionalChoices: 'Дополнительный список'

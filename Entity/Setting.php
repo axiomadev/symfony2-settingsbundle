@@ -32,7 +32,6 @@ class Setting
      */
     protected $type;
 
-
     /**
      * @ORM\Column(name="keyword", type="string", length=255, unique=true)
      * @Assert\NotBlank
@@ -52,12 +51,7 @@ class Setting
     /**
      * @ORM\Column(type="string", length=255, nullable=true)
      */
-    public $name;
-
-    /**
-     * @ORM\Column(type="string", length=255, nullable=true)
-     */
-    public $path;
+    protected $path;
 
     /**
      * Get ID

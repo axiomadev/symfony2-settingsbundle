@@ -42,9 +42,9 @@ class SettingsLoader
      * Construct
      *
      * @param ContainerInterface $container
-     * @param string $managerType
-     * @param Cache $cacheProvider
-     * @param string $class
+     * @param string             $managerType
+     * @param Cache              $cacheProvider
+     * @param string             $class
      */
     public function __construct(ContainerInterface $container, $managerType, Cache $cacheProvider, $class)
     {
@@ -60,22 +60,24 @@ class SettingsLoader
      * Get setting value
      *
      * @param string $key
-     * @param mixed $default
+     * @param mixed  $default
+     *
      * @return mixed
      */
-    public function get($key, $default = null)
+    public function get($key, $default = null, $getValue = false)
     {
-        return $this->load($key, $default);
+        return $this->load($key, $default, $getValue);
     }
 
     /**
      * Load setting value
      *
      * @param string $key
-     * @param mixed $default
+     * @param mixed  $default
+     *
      * @return mixed
      */
-    protected function load($key, $default)
+    protected function load($key, $default, $getValue)
     {
         if ($this->cacheProvider->contains($key)) {
             // Load from cache storage
@@ -95,10 +97,20 @@ class SettingsLoader
 
                 if ($setting->getType() == 'select') {
                     $val = json_decode($setting->getValue(), true);
-                    $value = $val['chosen_option'] ? array_shift($val['chosen_option']) : '';
+
+                    $value = '';
+                    if (count($val['chosen_option'])) {
+                        if ($getValue) {
+                            $value = array_shift($val['chosen_option']);
+                        } else {
+                            $keys = array_keys($val['chosen_option']);
+                            $value = reset($keys);
+                        }
+                    }
                 }
 
                 $this->save($key, $value);
+
                 return $value;
             }
         }
@@ -110,8 +122,9 @@ class SettingsLoader
      * Save setting value
      *
      * @param string $key
-     * @param mixed $value
-     * @param int $lifeTime
+     * @param mixed  $value
+     * @param int    $lifeTime
+     *
      * @return bool
      */
     protected function save($key, $value, $lifeTime = self::DEFAULT_LIFE_TIME)
@@ -129,6 +142,7 @@ class SettingsLoader
      * Remove setting from cache storage
      *
      * @param string $key
+     *
      * @return bool
      */
     public function remove($key)
@@ -153,6 +167,7 @@ class SettingsLoader
 
     /**
      * @param $setting
+     *
      * @return mixed
      * @throws \Exception
      */
@@ -171,6 +186,7 @@ class SettingsLoader
 
     /**
      * @param $setting
+     *
      * @return mixed
      * @throws \Exception
      */
@@ -189,6 +205,4 @@ class SettingsLoader
 
         return $val;
     }
-
-
 }

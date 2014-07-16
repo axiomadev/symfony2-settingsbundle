@@ -10,6 +10,8 @@
         var selectClass = 'select.settings-choice';
         var selectTypeClass = 'select.settings-type';
         var additionalChoices = {};
+        var status = '{{ object.id }}';
+        var allowAddMultiselectValues = '{{ allowAddMultiselectValues }}';
 
         function showTextInput() {
             $(fileInputClass).closest('.control-group').hide();
@@ -41,13 +43,16 @@
             $(selectClass).prop('readonly', false);
         }
 
-        $(document).ready(function(){
+        $(document).ready(function () {
+            if (status.length > 0) {
+                $('[id$=_type]').hide();
+            }
 
             {% if object.id is not null %}
             $(selectTypeClass).attr('readonly', true);
             {% endif %}
 
-            $(selectTypeClass).on('change', function() {
+            $(selectTypeClass).on('change', function () {
                 var type = $(this).val();
 
                 if (type == 'text') {
@@ -64,9 +69,15 @@
             $(selectTypeClass).trigger('change');
 
             if ($('.select-allow-add').length > 0) {
-                $(selectClass).closest('.controls').append('<span class="field-actions"><span class="btn-group"><a href="#" style="margin-bottom: 7px;" class="btn btn-small sonata-ba-action select-add-button"><i class="icon-plus"></i>{{ "Добавить новый"|trans }}</a></span><span class="btn-group"></span></span>');
 
-                $('.select-add-button').on('click', function(e) {
+                if (allowAddMultiselectValues.length > 0 && status.length > 0) {
+                    $(selectClass).closest('.controls').append('<span class="field-actions"><span class="btn-group"><a href="#" style="margin-bottom: 7px;" class="btn btn-small sonata-ba-action select-add-button"><i class="icon-plus"></i>{{ "Добавить новый"|trans }}</a></span><span class="btn-group"></span></span>');
+                }
+                else if (status.length > 0) {
+                    $(selectClass).closest('.controls').append('<span class="field-actions"><span class="btn-group"><a href="#" style="margin-bottom: 7px; display: none;" class="btn btn-small sonata-ba-action select-add-button"><i class="icon-plus"></i>{{ "Добавить новый"|trans }}</a></span><span class="btn-group"></span></span>');
+                }
+
+                $('.select-add-button').on('click', function (e) {
                     e.preventDefault();
                     var fields =
                             '<div class="control-group select-add-input-group">' +
@@ -80,11 +91,10 @@
                                     '</div>';
 
                     $(fields).insertAfter($(selectClass).closest('.control-group'));
-
                 });
             }
 
-            $('body').on('click', '.select-save-option-button', function(e) {
+            $('body').on('click', '.select-save-option-button', function (e) {
                 e.preventDefault();
                 var controlGroup = $(this).closest('.control-group');
                 var value = $(controlGroup).find('#select-value').val();
@@ -104,13 +114,11 @@
                 $(controlGroup).remove();
             });
 
-            $('body').on('click', '.select-close-option-button', function(e) {
+            $('body').on('click', '.select-close-option-button', function (e) {
                 e.preventDefault();
                 $(this).closest('.control-group').remove();
             });
-
         });
-
     </script>
 
 {% endblock %}

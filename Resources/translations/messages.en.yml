@@ -1,0 +1,8 @@
+admin.Settings.key: 'Key'
+admin.Settings.value: 'Value'
+admin.Settings.description: 'Description'
+admin.Settings.type: 'Type'
+admin.Settings.text: 'Value'
+admin.Settings.file: 'File'
+admin.Settings.choice: 'Choice'
+admin.Settings.additionalChoices: 'Additional choices'
