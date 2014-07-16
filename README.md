@@ -126,7 +126,10 @@ Twig:
 
 - Use it
     In php $container->get('axioma.settings')->get('keyword', $defaultValue);
-    In twig {{ get_setting('keyword', defaultValue) }}
+    In twig default {{ get_setting('keyword', defaultValue) }}
+    In twig for type "select" get key {{ get_setting('keyword') }}
+    In twig for type "select" get key value {{ get_select_setting('keyword') }}
+
 
     It will return:
         - For text type: value
