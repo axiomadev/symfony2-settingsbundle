@@ -8,8 +8,10 @@
             <a href="/{{ get_setting(object.key) }}">{{ 'Ссылка'|trans }}</a>
         {% endif %}
 
-    {% else %}
+    {% elseif object.type == 'select' %}
         {{ get_select_setting(object.key) }}
+    {% else %}
+        {{ get_setting(object.key) }}
     {% endif %}
 
 
