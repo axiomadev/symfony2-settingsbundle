@@ -125,10 +125,10 @@ Twig:
 - Example of fixtures in FixtureExample/LoadSetting.php (notice: if you want to use 'file' setting then files should be in 'web/uploads/settings' folder)
 
 - Use it
-    In php $container->get('axioma.settings')->get('keyword', $defaultValue);
-    In twig default {{ get_setting('keyword', defaultValue) }}
-    In twig for type "select" get key {{ get_setting('keyword') }}
-    In twig for type "select" get key value {{ get_select_setting('keyword') }}
+    1. In php $container->get('axioma.settings')->get('keyword', $defaultValue);
+    2. In twig default {{ get_setting('keyword', defaultValue) }}
+    3. In twig for type "select" get key {{ get_setting('keyword') }}
+    4. In twig for type "select" get key value {{ get_select_setting('keyword') }}
 
 
     It will return:
