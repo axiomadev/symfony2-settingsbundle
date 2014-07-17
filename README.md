@@ -100,8 +100,9 @@ Available drivers: https://doctrine-orm.readthedocs.org/en/latest/reference/cach
 ```
 #### 10. Config
 1. Set parameter 'axioma.settings.select_allow_add' to true (default = false) if allow adding for select setting is needed
-2. Set parameter 'axioma.settings.disable_create_new_action' to false (default = true) to enable "create new object" button
-3. Set parameter 'axioma.settings.allow_add_multiselect_values' to false (default = true) to allow add new values to select while in edit mode
+2. Set parameter 'axioma.settings.disable_create_new_action' to true (default = false) to disable "create new object" button
+2. Set parameter 'axioma.settings.disable_delete_action' to true (default = false) to disable "delete object" button
+3. Set parameter 'axioma.settings.allow_add_select_values' to false (default = true) to disallow add new values to select while in edit mode
 
 
 

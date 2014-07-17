@@ -11,7 +11,7 @@
         var selectTypeClass = 'select.settings-type';
         var additionalChoices = {};
         var status = '{{ object.id }}';
-        var allowAddMultiselectValues = '{{ allowAddMultiselectValues }}';
+        var allowAddSelectValues = '{{ allowAddSelectValues }}';
 
         function showTextInput() {
             $(fileInputClass).closest('.control-group').hide();
@@ -70,7 +70,7 @@
 
             if ($('.select-allow-add').length > 0) {
 
-                if (allowAddMultiselectValues.length > 0 && status.length > 0) {
+                if (allowAddSelectValues.length > 0 && status.length > 0) {
                     $(selectClass).closest('.controls').append('<span class="field-actions"><span class="btn-group"><a href="#" style="margin-bottom: 7px;" class="btn btn-small sonata-ba-action select-add-button"><i class="icon-plus"></i>{{ "Добавить новый"|trans }}</a></span><span class="btn-group"></span></span>');
                 }
                 else if (status.length > 0) {

@@ -111,8 +111,8 @@ class CRUDController extends BaseController
                 'action' => 'edit',
                 'form' => $view,
                 'object' => $object,
-                'allowAddMultiselectValues' => $this->container->getParameter(
-                        'axioma.settings.allow_add_multiselect_values'
+                'allowAddSelectValues' => $this->container->getParameter(
+                        'axioma.settings.allow_add_select_values'
                     )
             )
         );
@@ -202,8 +202,8 @@ class CRUDController extends BaseController
                 'action' => 'create',
                 'form' => $view,
                 'object' => $object,
-                'allowAddMultiselectValues' => $this->container->getParameter(
-                        'axioma.settings.allow_add_multiselect_values'
+                'allowAddSelectValues' => $this->container->getParameter(
+                        'axioma.settings.allow_add_select_values'
                     )
             )
         );

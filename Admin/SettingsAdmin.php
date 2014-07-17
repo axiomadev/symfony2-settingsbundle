@@ -144,13 +144,19 @@ class SettingsAdmin extends Admin
                         'class' => 'settings-text',
                     )
                 )
-            )
+            );
+
+        $path = $subject->getId() ? '/' . $subject->getWebPath() : '';
+        $required = !$subject->getId();
+        $formMapper
             ->add(
                 'file',
-                'file',
+                'image',
                 array(
                     'label' => 'admin.Settings.file',
-                    'required' => false,
+                    'required' => $required,
+                    'path' => $path,
+                    'file_path' => '',
                     'attr' => array(
                         'class' => 'settings-file'
                     )
@@ -290,8 +296,13 @@ class SettingsAdmin extends Admin
      */
     protected function configureRoutes(RouteCollection $collection)
     {
-        if ($this->getConfigurationPool()->getContainer()->getParameter('axioma.settings.disable_create_new_action')) {
+        $settingsContainer = $this->getConfigurationPool()->getContainer();
+        if ($settingsContainer->getParameter('axioma.settings.disable_create_new_action')) {
             $collection->remove('create');
+        }
+
+        if ($settingsContainer->getParameter('axioma.settings.disable_delete_action')) {
+            $collection->remove('delete');
         }
     }
 }

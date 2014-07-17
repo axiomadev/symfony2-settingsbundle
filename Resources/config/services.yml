@@ -8,8 +8,9 @@ parameters:
         file: Файл
         select: Выпадающий список
     axioma.settings.select_allow_add: false
-    axioma.settings.disable_create_new_action: true
-    axioma.settings.allow_add_multiselect_values: true
+    axioma.settings.disable_create_new_action: false
+    axioma.settings.disable_delete_action: false
+    axioma.settings.allow_add_select_values: true
 
 services:
     axioma.settings.cache_provider:

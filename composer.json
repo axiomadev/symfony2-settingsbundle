@@ -16,6 +16,9 @@
             "Axioma\\SettingsBundle": ""
         }
     },
+    "require": {
+        "axioma/admin-bundle": "dev-master"
+    },
 
     "target-dir": "Axioma/SettingsBundle",
     "minimum-stability": "dev"
