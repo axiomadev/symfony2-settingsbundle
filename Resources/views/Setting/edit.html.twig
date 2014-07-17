@@ -18,6 +18,7 @@
             $(fileInputClass).prop('disabled', true);
             $(selectClass).closest('.control-group').hide();
             $(selectClass).prop('readonly', true);
+            $('[id$=_file]').hide();
 
             $(textInputClass).prop('disabled', false);
             $(textInputClass).closest('.control-group').show();
@@ -28,6 +29,7 @@
             $(textInputClass).prop('disabled', true);
             $(selectClass).closest('.control-group').hide();
             $(selectClass).prop('readonly', true);
+            $('[id$=_file]').show();
 
             $(fileInputClass).prop('disabled', false);
             $(fileInputClass).closest('.control-group').show();
@@ -38,6 +40,7 @@
             $(textInputClass).prop('disabled', true);
             $(fileInputClass).closest('.control-group').hide();
             $(fileInputClass).prop('disabled', true);
+            $('[id$=_file]').hide();
 
             $(selectClass).closest('.control-group').show();
             $(selectClass).prop('readonly', false);
@@ -46,6 +49,10 @@
         $(document).ready(function () {
             if (status.length > 0) {
                 $('[id$=_type]').hide();
+            }
+
+            if($(selectTypeClass).val() != 'file' && status.length > 0) {
+                $('[id$=_file]').hide();
             }
 
             {% if object.id is not null %}
@@ -62,6 +69,7 @@
                     showFileInput();
                 }
                 else if (type == 'select') {
+                    console.log('g'); // @todo: remove this
                     showSelect();
                 }
             });
