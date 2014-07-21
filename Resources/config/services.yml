@@ -11,6 +11,7 @@ parameters:
     axioma.settings.disable_create_new_action: false
     axioma.settings.disable_delete_action: false
     axioma.settings.allow_add_select_values: true
+    axioma.settings.allow_edit_key_value: true
 
 services:
     axioma.settings.cache_provider:

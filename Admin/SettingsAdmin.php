@@ -108,6 +108,11 @@ class SettingsAdmin extends Admin
             unset($types['select']);
         }
 
+        $allowEditKey = true;
+        if((bool) $subject->getId()) {
+            $allowEditKey = $container->getParameter('axioma.settings.allow_edit_key_value');
+        }
+
         if ($subject->getId()) {
             $types = array($subject->getType() => $types[$subject->getType()]);
         }
@@ -117,7 +122,8 @@ class SettingsAdmin extends Admin
                 'key',
                 null,
                 array(
-                    'label' => 'admin.Settings.key'
+                    'label' => 'admin.Settings.key',
+                    'read_only' => $allowEditKey,
                 )
             )
             ->add(
