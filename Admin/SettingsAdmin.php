@@ -110,7 +110,7 @@ class SettingsAdmin extends Admin
 
         $allowEditKey = true;
         if((bool) $subject->getId()) {
-            $allowEditKey = $container->getParameter('axioma.settings.allow_edit_key_value');
+            $allowEditKey = !$container->getParameter('axioma.settings.allow_edit_key_value');
         }
 
         if ($subject->getId()) {
