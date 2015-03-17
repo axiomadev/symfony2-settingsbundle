@@ -162,7 +162,6 @@ class SettingsAdmin extends Admin
                     'label' => 'admin.Settings.file',
                     'required' => $required,
                     'path' => $path,
-                    'file_path' => '',
                     'attr' => array(
                         'class' => 'settings-file'
                     )
