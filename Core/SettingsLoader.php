@@ -2,8 +2,6 @@
 
 namespace Axioma\SettingsBundle\Core;
 
-use Doctrine\Common\Persistence\ObjectManager;
-use Symfony\Component\DependencyInjection\ContainerInterface;
 use Doctrine\Common\Cache\Cache;
 
 /**
@@ -19,9 +17,9 @@ class SettingsLoader
     const DEFAULT_LIFE_TIME = 3600;
 
     /**
-     * @var ObjectManager
+     * @var Repository
      */
-    protected $om;
+    protected $repository;
 
     /**
      * @var Cache
@@ -29,31 +27,15 @@ class SettingsLoader
     protected $cacheProvider;
 
     /**
-     * @var string
-     */
-    protected $class;
-
-    /**
-     * @var ContainerInterface
-     */
-    protected $container;
-
-    /**
      * Construct
      *
-     * @param ContainerInterface $container
-     * @param string $managerType
+     * @param Repository $repository
      * @param Cache $cacheProvider
-     * @param string $class
      */
-    public function __construct(ContainerInterface $container, $managerType, Cache $cacheProvider, $class)
+    public function __construct(Repository $repository, Cache $cacheProvider)
     {
-        $this->container = $container;
-        $managerService = ($managerType == 'odm') ? 'doctrine_mongodb' : 'doctrine';
-
-        $this->om = $this->container->get($managerService)->getManager();
+        $this->repository = $repository;
         $this->cacheProvider = $cacheProvider;
-        $this->class = $class;
     }
 
     /**
@@ -83,8 +65,7 @@ class SettingsLoader
         } else {
             // Load from database storage
 
-            $value = $this->om->getRepository($this->class)
-                ->findOneBy(array('key' => $key));
+            $value = $this->repository->findOneByKey($key);
 
             if ($value) {
                 // Save value to cache storage

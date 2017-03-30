@@ -2,6 +2,7 @@
 
 namespace Axioma\SettingsBundle\Entity;
 
+use Axioma\SettingsBundle\Model\SettingInterface;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
@@ -11,7 +12,7 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
  * @ORM\Table(name="settings")
  * @UniqueEntity("key")
  */
-class Setting
+class Setting implements SettingInterface
 {
     /**
      * @ORM\Id
@@ -36,6 +37,12 @@ class Setting
      * @Assert\NotBlank
      */
     protected $value;
+
+    /**
+     * @var boolean
+     * @ORM\Column(name="is_visible", type="boolean", options={"default": 1})
+     */
+    protected $isVisible = true;
 
     /**
      * Get ID
@@ -122,5 +129,28 @@ class Setting
     public function __toString()
     {
         return $this->key ?: '';
+    }
+
+    /**
+     * Set isVisible
+     *
+     * @param boolean $isVisible
+     * @return Setting
+     */
+    public function setIsVisible($isVisible)
+    {
+        $this->isVisible = $isVisible;
+
+        return $this;
+    }
+
+    /**
+     * Get isVisible
+     *
+     * @return boolean
+     */
+    public function getIsVisible()
+    {
+        return $this->isVisible;
     }
 }

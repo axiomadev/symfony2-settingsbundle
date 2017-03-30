@@ -2,6 +2,7 @@
 
 namespace Axioma\SettingsBundle\Document;
 
+use Axioma\SettingsBundle\Model\SettingInterface;
 use Symfony\Component\Validator\Constraints as Assert;
 use Doctrine\Bundle\MongoDBBundle\Validator\Constraints\Unique as MongoDBUnique;
 use Doctrine\ODM\MongoDB\Mapping\Annotations as MongoDB;
@@ -10,7 +11,7 @@ use Doctrine\ODM\MongoDB\Mapping\Annotations as MongoDB;
  * @MongoDB\Document(collection="settings")
  * @MongoDBUnique(fields={"key"})
  */
-class Setting
+class Setting implements SettingInterface
 {
     /**
      * @MongoDB\Id
@@ -33,6 +34,11 @@ class Setting
      * @Assert\NotBlank
      */
     protected $value;
+
+    /**
+     * @MongoDB\Boolean
+     */
+    protected $isVisible = true;
 
     /**
      * Get ID
@@ -119,5 +125,28 @@ class Setting
     public function __toString()
     {
         return $this->key ?: '';
+    }
+
+    /**
+     * Set isVisible
+     *
+     * @param boolean $isVisible
+     * @return Setting
+     */
+    public function setIsVisible($isVisible)
+    {
+        $this->isVisible = $isVisible;
+
+        return $this;
+    }
+
+    /**
+     * Get isVisible
+     *
+     * @return boolean
+     */
+    public function getIsVisible()
+    {
+        return $this->isVisible;
     }
 }

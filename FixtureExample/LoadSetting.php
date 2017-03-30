@@ -28,10 +28,15 @@ class LoadSetting extends AbstractFixture
                 $option['description'] = null;
             }
 
+            if (!array_key_exists('is_visible', $option)) {
+                $option['is_visible'] = true;
+            }
+
             $setting = new Setting();
             $setting->setKey($option['key']);
             $setting->setDescription($option['description']);
-            $setting->setType($option['type']);
+            //$setting->setType($option['type']);
+            $setting->setIsVisible($option['is_visible']);
 
             switch ($option['type']) {
                 case 'text':
@@ -47,7 +52,9 @@ class LoadSetting extends AbstractFixture
                         json_encode(
                             array(
                                 'options' => $option['options'],
-                                'chosen_option' => array($option['chosen_option'] => $option['options']['chosen_option'])
+                                'chosen_option' => array(
+                                    $option['chosen_option'] => $option['options'][$option['chosen_option']]
+                                )
                             )
                         )
                     );
@@ -75,6 +82,11 @@ class LoadSetting extends AbstractFixture
                 'description' => 'Text option description',
                 'type'        => 'text',
                 'value'       => '24',
+            ),
+            array(
+                'key'         => 'keyword-invisible',
+                'value'       => '24',
+                'is_visible'  => false,
             ),
             array(
                 'key'         => 'keyword-file-type',
