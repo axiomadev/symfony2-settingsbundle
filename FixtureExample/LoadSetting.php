@@ -2,9 +2,10 @@
 
 namespace Axioma\SettingsBundle\FixtureExample;
 
-use Axioma\SettingsBundle\Entity\Setting;
 use Doctrine\Common\DataFixtures\AbstractFixture;
 use Doctrine\Common\Persistence\ObjectManager;
+use Symfony\Component\DependencyInjection\ContainerAwareInterface;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Note! Files should be in 'web/uploads/settings' folder
@@ -12,8 +13,18 @@ use Doctrine\Common\Persistence\ObjectManager;
  * Class LoadSetting
  * @package Axioma\SettingsBundle\FixtureExample
  */
-class LoadSetting extends AbstractFixture
+class LoadSetting extends AbstractFixture implements ContainerAwareInterface
 {
+    /**
+     * @var \Axioma\SettingsBundle\Core\Repository
+     */
+    private $repository;
+
+    public function setContainer(ContainerInterface $container = null)
+    {
+        $this->repository = $container->get('axioma.settings.repository');
+    }
+
     /**
      * {@inheritDoc}
      */
@@ -32,7 +43,7 @@ class LoadSetting extends AbstractFixture
                 $option['is_visible'] = true;
             }
 
-            $setting = new Setting();
+            $setting = $this->repository->create();
             $setting->setKey($option['key']);
             $setting->setDescription($option['description']);
             $setting->setType($option['type']);

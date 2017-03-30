@@ -16,7 +16,6 @@ services:
 
     axioma.settings.repository:
         class: Axioma\SettingsBundle\Core\Repository
-        public: false
         arguments: [@service_container, %axioma.settings.manager_type%, %axioma.settings.class%]
 
     axioma.settings.admin.settings:

@@ -57,4 +57,11 @@ final class Repository
     {
         return $this->getRepository()->findOneBy(array('key' => $key));
     }
+
+    /**
+     * @return \Axioma\SettingsBundle\Model\SettingInterface
+     */
+    public function create() {
+        return new $this->class();
+    }
 }
