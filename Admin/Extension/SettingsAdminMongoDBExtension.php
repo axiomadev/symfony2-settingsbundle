@@ -13,6 +13,7 @@ class SettingsAdminMongoDBExtension extends AdminExtension
      */
     public function configureQuery(AdminInterface $admin, ProxyQueryInterface $query, $context = 'list')
     {
-        return $query->field('isVisible')->equals(true);
+        $query->addOr($query->expr()->field('isVisible')->equals(true));
+        $query->addOr($query->expr()->field('isVisible')->exists(false));
     }
 }
