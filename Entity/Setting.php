@@ -39,6 +39,12 @@ class Setting implements SettingInterface
     protected $value;
 
     /**
+     * @ORM\Column(name="type", type="string", length=20, options={"default": "text"})
+     * @Assert\NotBlank
+     */
+    protected $type = 'text';
+
+    /**
      * @var boolean
      * @ORM\Column(name="is_visible", type="boolean", options={"default": 1})
      */
@@ -121,6 +127,29 @@ class Setting implements SettingInterface
     public function getValue()
     {
         return $this->value;
+    }
+
+    /**
+     * Set type
+     *
+     * @param string $type
+     * @return Setting
+     */
+    public function setType($type)
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    /**
+     * Get type
+     *
+     * @return mixed
+     */
+    public function getType()
+    {
+        return $this->type;
     }
 
     /**

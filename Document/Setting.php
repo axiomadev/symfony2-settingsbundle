@@ -36,6 +36,12 @@ class Setting implements SettingInterface
     protected $value;
 
     /**
+     * @MongoDB\String
+     * @Assert\NotBlank
+     */
+    protected $type = 'text';
+
+    /**
      * @MongoDB\Boolean
      */
     protected $isVisible = true;
@@ -117,6 +123,29 @@ class Setting implements SettingInterface
     public function getValue()
     {
         return $this->value;
+    }
+
+    /**
+     * Set type
+     *
+     * @param string $type
+     * @return Setting
+     */
+    public function setType($type)
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    /**
+     * Get type
+     *
+     * @return mixed
+     */
+    public function getType()
+    {
+        return $this->type;
     }
 
     /**

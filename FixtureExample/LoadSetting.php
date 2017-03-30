@@ -35,14 +35,10 @@ class LoadSetting extends AbstractFixture
             $setting = new Setting();
             $setting->setKey($option['key']);
             $setting->setDescription($option['description']);
-            //$setting->setType($option['type']);
+            $setting->setType($option['type']);
             $setting->setIsVisible($option['is_visible']);
 
             switch ($option['type']) {
-                case 'text':
-                    $setting->setValue($option['value']);
-
-                    break;
                 case 'file':
                     $setting->setValue($option['filename']);
 
@@ -60,7 +56,8 @@ class LoadSetting extends AbstractFixture
                     );
 
                     break;
-                default: break;
+                default:
+                    $setting->setValue($option['value']);
             }
 
             $manager->persist($setting);
@@ -87,6 +84,11 @@ class LoadSetting extends AbstractFixture
                 'key'         => 'keyword-invisible',
                 'value'       => '24',
                 'is_visible'  => false,
+            ),
+            array(
+                'key'         => 'keyword-wysiwyg',
+                'type'        => 'wysiwyg',
+                'value'       => '<h1>header</h1><p>body</p>',
             ),
             array(
                 'key'         => 'keyword-file-type',

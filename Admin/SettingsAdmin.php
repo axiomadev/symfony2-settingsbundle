@@ -80,11 +80,26 @@ class SettingsAdmin extends Admin
      */
     protected function configureFormFields(FormMapper $formMapper)
     {
-        $formMapper
-            ->add('key')
-            ->add('value')
-            ->add('description', null, array('required' => false))
-        ;
+        $formMapper->add('key');
+
+        $subject = $this->getSubject();
+        $type = $subject->getType();
+
+        switch ($type) {
+            case 'wysiwyg':
+                // support IvoryCKEditorBundle
+                if ($this->getConfigurationPool()->getContainer()->has('ivory_ck_editor.form.type')) {
+                    $formMapper->add('value', 'ckeditor');
+                } else {
+                    $formMapper->add('value', 'textarea', array('attr' => array('class' => 'ckeditor')));
+                }
+                break;
+
+            default:
+                $formMapper->add('value');
+        }
+
+        $formMapper->add('description', null, array('required' => false));
     }
 
     /**
