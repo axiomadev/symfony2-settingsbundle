@@ -48,6 +48,7 @@ class LoadSetting extends AbstractFixture implements ContainerAwareInterface
             $setting->setDescription($option['description']);
             $setting->setType($option['type']);
             $setting->setIsVisible($option['is_visible']);
+            $setting->setIsSystem(true);
 
             switch ($option['type']) {
                 case 'file':

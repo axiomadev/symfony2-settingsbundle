@@ -47,6 +47,13 @@ class Setting implements SettingInterface
     protected $isVisible = true;
 
     /**
+     * System records have special options (e.g. for delete ability)
+     *
+     * @MongoDB\Boolean
+     */
+    protected $isSystem = false;
+
+    /**
      * Get ID
      *
      * @return int
@@ -177,5 +184,28 @@ class Setting implements SettingInterface
     public function getIsVisible()
     {
         return $this->isVisible;
+    }
+
+    /**
+     * Set isSystem
+     *
+     * @param boolean $isSystem
+     * @return Setting
+     */
+    public function setIsSystem($isSystem)
+    {
+        $this->isSystem = $isSystem;
+
+        return $this;
+    }
+
+    /**
+     * Get isSystem
+     *
+     * @return boolean
+     */
+    public function getIsSystem()
+    {
+        return $this->isSystem;
     }
 }
