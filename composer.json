@@ -1,6 +1,6 @@
 {
     "name": "axioma/settings-bundle",
-    "description": "Add common settings function to Symfony standard edition",
+    "description": "Add common settings function to your Symfony project powered by Sonata Admin",
     "keywords": ["settings"],
     "type": "library",
     "license": "MIT",
@@ -10,7 +10,23 @@
             "homepage": "https://www.axiomadev.com"
         }
     ],
-
+    "require": {
+        "php": "^5.3.3",
+        "doctrine/common": "^2.2",
+        "sonata-project/admin-bundle": "^2.2",
+        "symfony/config": "^2.3",
+        "symfony/dependency-injection": "^2.3",
+        "symfony/doctrine-bridge": "^2.3",
+        "symfony/http-kernel": "^2.3",
+        "symfony/security": "^2.3",
+        "symfony/validator": "^2.3"
+    },
+    "suggest": {
+        "doctrine/doctrine-fixtures-bundle": "Allow to populate settings using PHP file. See example in FixtureExample/LoadSetting.php",
+        "doctrine/mongodb-odm": "Allow using MongoDB to store settings. Additionally doctrine/mongodb-odm-bundle is required.",
+        "doctrine/mongodb-odm-bundle": "Allow using MongoDB to store settings. Additionally doctrine/mongodb-odm is required.",
+        "doctrine/orm": "Allow using relational database to store settings. This is the common way"
+    },
     "autoload": {
         "psr-0": {
             "Axioma\\SettingsBundle": ""
@@ -18,5 +34,5 @@
     },
 
     "target-dir": "Axioma/SettingsBundle",
-    "minimum-stability": "dev"
+    "minimum-stability": "stable"
 }
