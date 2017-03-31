@@ -10,6 +10,20 @@ Features
 - This bundle uses Doctrine cache to cache settings. 
 - Ability to get settings from container or in twig template
 
+Things to add:
+
+In the old master branch there are some extra changes,  
+but quality of the code is poor, so they need to be rewritten:
+
+- Handling of Settings with multiple types.
+- New Setting type: select. Ability to set available choices.
+- New Setting type: file (actually image).
+
+Possible improvements:
+
+- Select2 integration.
+- New HTML5 types: date, email, number.
+
 Preview
 -------------
 ![Translation Bundle](http://cl.ly/image/0m341d2W3u44/Screenshot%202014-05-20%2016.57.01.png)
