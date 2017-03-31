@@ -3,6 +3,11 @@ parameters:
     axioma.settings.manager_type: orm
     axioma.settings.admin.group: 'Настройки'
     axioma.settings.admin.label: 'Сервисы'
+    axioma.settings.allow_create: true
+    axioma.settings.allow_delete: true
+    axioma.settings.allow_edit_key: true
+    axioma.settings.allow_delete_system: false
+    axioma.settings.allow_edit_key_system: false
 
 services:
     axioma.settings.cache_provider:

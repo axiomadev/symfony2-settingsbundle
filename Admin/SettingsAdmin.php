@@ -2,10 +2,13 @@
 
 namespace Axioma\SettingsBundle\Admin;
 
+use Axioma\SettingsBundle\Model\SettingInterface;
 use Sonata\AdminBundle\Admin\Admin;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
 use Sonata\AdminBundle\Form\FormMapper;
+use Sonata\AdminBundle\Route\RouteCollection;
+use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 
 /**
  * Setting administer
@@ -15,6 +18,27 @@ class SettingsAdmin extends Admin
     protected $baseRouteName = 'settings';
     protected $baseRoutePattern = 'settings';
     protected $classnameLabel = 'settings';
+
+    protected $allowCreate = true;
+    protected $allowDelete = true;
+    protected $allowEditKey = true;
+    protected $allowDeleteSystem = false;
+    protected $allowEditKeySystem = true;
+
+    /**
+     * {@inheritdoc}
+     */
+    public function configure()
+    {
+        parent::configure();
+
+        $container = $this->getConfigurationPool()->getContainer();
+        $this->allowCreate = $container->getParameter('axioma.settings.allow_create');
+        $this->allowDelete = $container->getParameter('axioma.settings.allow_delete');
+        $this->allowEditKey = $container->getParameter('axioma.settings.allow_edit_key');
+        $this->allowDeleteSystem = $container->getParameter('axioma.settings.allow_delete_system');
+        $this->allowEditKeySystem = $container->getParameter('axioma.settings.allow_edit_key_system');
+    }
 
     public function getIcon()
     {
@@ -27,6 +51,22 @@ class SettingsAdmin extends Admin
     public function getBatchActions()
     {
         return array();
+    }
+
+    public function canDelete(SettingInterface $object)
+    {
+        return $this->allowDelete && !$object->getIsSystem()
+            || $this->allowDeleteSystem && $object->getIsSystem();
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function preRemove($object)
+    {
+        if (!$this->canDelete($object)) {
+            throw new AccessDeniedException();
+        }
     }
 
     /**
@@ -69,7 +109,7 @@ class SettingsAdmin extends Admin
                 array(
                     'actions' => array(
                         'edit' => array(),
-                        'delete' => array()
+                        'delete' => array('template' => 'SettingsBundle:CRUD:list__action_delete.html.twig',)
                     )
                 )
             );
@@ -80,11 +120,16 @@ class SettingsAdmin extends Admin
      */
     protected function configureFormFields(FormMapper $formMapper)
     {
-        $formMapper->add('key');
-
         $subject = $this->getSubject();
-        $type = $subject->getType();
 
+        // Add Key field
+        $canEditKey = !$subject->getId()
+            || $this->allowEditKey && !$subject->getIsSystem()
+            || $this->allowEditKeySystem && $subject->getIsSystem();
+        $formMapper->add('key', 'text', array('attr' => array('readonly' => !$canEditKey)));
+
+        // Add Value field
+        $type = $subject->getType();
         switch ($type) {
             case 'wysiwyg':
                 // support IvoryCKEditorBundle
@@ -99,6 +144,7 @@ class SettingsAdmin extends Admin
                 $formMapper->add('value');
         }
 
+        // Add Description field
         $formMapper->add('description', null, array('required' => false));
     }
 
@@ -112,5 +158,19 @@ class SettingsAdmin extends Admin
             ->getContainer()
             ->get('axioma.settings')
             ->remove($object->getKey());
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    protected function configureRoutes(RouteCollection $collection)
+    {
+        if (!$this->allowCreate) {
+            $collection->remove('create');
+        }
+
+        if (!$this->allowDelete) {
+            $collection->remove('delete');
+        }
     }
 }
