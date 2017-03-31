@@ -2,9 +2,7 @@
 
 namespace Axioma\SettingsBundle\Twig;
 
-use Axioma\SettingsBundle\Core\SettingsLoader;
 use Symfony\Component\DependencyInjection\ContainerInterface;
-use Symfony\Component\Security\Core\SecurityContextInterface;
 
 /**
  * Twig core extension
