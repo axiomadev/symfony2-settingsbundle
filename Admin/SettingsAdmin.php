@@ -86,21 +86,24 @@ class SettingsAdmin extends Admin
                 'key',
                 null,
                 array(
-                    'sortable' => false
+                    'label'    => 'admin.settings.key',
+                    'sortable' => false,
                 )
             )
             ->add(
                 'value',
                 null,
                 array(
-                    'sortable' => false
+                    'label'    => 'admin.settings.value',
+                    'sortable' => false,
                 )
             )
             ->add(
                 'description',
                 null,
                 array(
-                    'sortable' => false
+                    'label'    => 'admin.settings.description',
+                    'sortable' => false,
                 )
             )
             ->add(
@@ -108,9 +111,9 @@ class SettingsAdmin extends Admin
                 '_action',
                 array(
                     'actions' => array(
-                        'edit' => array(),
-                        'delete' => array('template' => 'SettingsBundle:CRUD:list__action_delete.html.twig',)
-                    )
+                        'edit'   => array(),
+                        'delete' => array('template' => 'SettingsBundle:CRUD:list__action_delete.html.twig'),
+                    ),
                 )
             );
     }
@@ -126,7 +129,14 @@ class SettingsAdmin extends Admin
         $canEditKey = !$subject->getId()
             || $this->allowEditKey && !$subject->getIsSystem()
             || $this->allowEditKeySystem && $subject->getIsSystem();
-        $formMapper->add('key', 'text', array('attr' => array('readonly' => !$canEditKey)));
+        $formMapper->add(
+            'key',
+            'text',
+            array(
+                'label' => 'admin.settings.key',
+                'attr'  => array('readonly' => !$canEditKey),
+            )
+        );
 
         // Add Value field
         $type = $subject->getType();
@@ -134,18 +144,46 @@ class SettingsAdmin extends Admin
             case 'wysiwyg':
                 // support IvoryCKEditorBundle
                 if ($this->getConfigurationPool()->getContainer()->has('ivory_ck_editor.form.type')) {
-                    $formMapper->add('value', 'ckeditor');
+                    $formMapper->add(
+                        'value',
+                        'ckeditor',
+                        array(
+                            'label' => 'admin.settings.value',
+                        )
+                    );
                 } else {
-                    $formMapper->add('value', 'textarea', array('attr' => array('class' => 'ckeditor')));
+                    $formMapper->add(
+                        'value',
+                        'textarea',
+                        array(
+                            'label' => 'admin.settings.value',
+                            'attr'  => array('class' => 'ckeditor'),
+                        )
+                    );
                 }
                 break;
 
             default:
-                $formMapper->add('value');
+                $formMapper->add(
+                    'value',
+                    null,
+                    array(
+                        'label' => 'admin.settings.value',
+                    )
+                );
         }
 
         // Add Description field
-        $formMapper->add('description', null, array('required' => false));
+        $formMapper->add(
+            'description',
+            null,
+            array(
+                'label'    => 'admin.settings.description',
+                'required' => false,
+            )
+        );
+
+        $formMapper->add('type', 'hidden');
     }
 
     /**
