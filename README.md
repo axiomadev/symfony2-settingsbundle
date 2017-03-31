@@ -67,6 +67,10 @@ composer update axioma/settings-bundle
 new Axioma\SettingsBundle\SettingsBundle(),
 ```
 
+For MongoDB installation, the line above should be placed before  
+`new Sonata\AdminBundle\SonataAdminBundle()` expression.  
+This is because of compiler pass priority issue.
+
 #### 5. Install new assets
 
 ```bash
@@ -77,6 +81,12 @@ php app/console assets:install web --symlink
 
 ```bash
 php app/console doctrine:schema:update --force
+```
+
+For MongoDB installation, run the following instead of above command:
+
+```bash
+php app/console doctrine:mongodb:schema:update --force
 ```
 
 #### 7. (Optionally) Add parameter to your services.yml
@@ -104,13 +114,36 @@ Available drivers: https://doctrine-orm.readthedocs.org/en/latest/reference/cach
             - [setNamespace, ['settings']]
 ```
 #### 10. Config
-1. Set parameter 'axioma.settings.select_allow_add' to true (default = false) if allow adding for select setting is needed
-2. Set parameter 'axioma.settings.disable_create_new_action' to true (default = false) to disable "create new object" button
-3. Set parameter 'axioma.settings.disable_delete_action' to true (default = false) to disable "delete object" button
-4. Set parameter 'axioma.settings.allow_add_select_values' to false (default = true) to disallow add new values to select while in edit mode
-5. Set parameter 'axioma.settings.allow_edit_key_value' to false (default = true) to disallow edit key value while in edit mode
 
+Here is all available parameters and their default values.  
+ Put parameters in config.yml in order to keep them under version control. 
 
+``` yaml
+    # Class used to keep one setting.
+    # If you use ODM, change to "Axioma\SettingsBundle\Document\Setting".
+    axioma.settings.class: Axioma\SettingsBundle\Entity\Setting
+    # Use "orm" for entity manager or "odm" for document manager.
+    axioma.settings.manager_type: orm
+    axioma.settings.admin.group: 'Сервисы'
+    axioma.settings.admin.label: 'Настройки'
+    # Ability to add new Setting.
+    axioma.settings.allow_create: true
+    # Ability to delete setting added by user.
+    axioma.settings.allow_delete: true
+    # Ability to change key of setting added by user.
+    axioma.settings.allow_edit_key: true
+    # Ability to delete system setting.
+    axioma.settings.allow_delete_system: false
+    # Ability to change key of system setting.
+    axioma.settings.allow_edit_key_system: false
+```
+
+If you are using MongoDB, please add the following parameters:
+
+``` yaml
+    axioma.settings.class: Axioma\SettingsBundle\Document\Setting
+    axioma.settings.manager_type: odm
+```
 
 #### 11. Use it!
 You can use it in two ways. Directly from container or using twig extension.

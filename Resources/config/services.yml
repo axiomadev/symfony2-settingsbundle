@@ -1,12 +1,20 @@
 parameters:
+    # Class used to keep one setting.
+    # If you use ODM, change to "Axioma\SettingsBundle\Document\Setting".
     axioma.settings.class: Axioma\SettingsBundle\Entity\Setting
+    # Use "orm" for entity manager or "odm" for document manager.
     axioma.settings.manager_type: orm
-    axioma.settings.admin.group: 'Настройки'
-    axioma.settings.admin.label: 'Сервисы'
+    axioma.settings.admin.group: 'Сервисы'
+    axioma.settings.admin.label: 'Настройки'
+    # Ability to add new Setting.
     axioma.settings.allow_create: true
+    # Ability to delete setting added by user.
     axioma.settings.allow_delete: true
+    # Ability to change key of setting added by user.
     axioma.settings.allow_edit_key: true
+    # Ability to delete system setting.
     axioma.settings.allow_delete_system: false
+    # Ability to change key of system setting.
     axioma.settings.allow_edit_key_system: false
 
 services:
