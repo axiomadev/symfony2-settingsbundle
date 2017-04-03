@@ -53,7 +53,7 @@ You should have SonataAdminBundle installed and configured before using this bun
 #### 1. Add line to the block "require":
 
 ```yaml
-"axioma/settings-bundle": "dev-master"
+"axioma/settings-bundle": "~2.2"
 ```
 
 #### 2. Add "repositories" block if not exists or add line to existing:

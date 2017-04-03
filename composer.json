@@ -32,6 +32,11 @@
             "Axioma\\SettingsBundle": ""
         }
     },
+    "extra": {
+        "branch-alias": {
+            "dev-master": "2.2.x-dev"
+        }
+    },
 
     "target-dir": "Axioma/SettingsBundle",
     "minimum-stability": "stable"
