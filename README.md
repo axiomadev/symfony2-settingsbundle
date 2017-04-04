@@ -26,7 +26,7 @@ Possible improvements:
 
 Preview
 -------------
-![Translation Bundle](http://cl.ly/image/0m341d2W3u44/Screenshot%202014-05-20%2016.57.01.png)
+![Settings Bundle](http://cl.ly/image/0m341d2W3u44/Screenshot%202014-05-20%2016.57.01.png)
 
 Installation
 -------------
@@ -34,7 +34,7 @@ Installation
 Prerequisites
 1. Add bundle into composer.json
 2. And add axioma repository for all our bundles
-3. Download TranslationBundle via composer
+3. Download SettingsBundle via composer
 4. Enable the Bundle
 5. Install assets
 6. Update database schema
