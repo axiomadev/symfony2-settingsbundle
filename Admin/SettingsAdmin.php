@@ -129,12 +129,13 @@ class SettingsAdmin extends Admin
         $canEditKey = !$subject->getId()
             || $this->allowEditKey && !$subject->getIsSystem()
             || $this->allowEditKeySystem && $subject->getIsSystem();
+        $keyAttr = $canEditKey ? array() : array('readonly' => 'readonly');
         $formMapper->add(
             'key',
             'text',
             array(
                 'label' => 'admin.settings.key',
-                'attr'  => array('readonly' => !$canEditKey),
+                'attr'  => $keyAttr,
             )
         );
 
