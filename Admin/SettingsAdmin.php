@@ -3,7 +3,7 @@
 namespace Axioma\SettingsBundle\Admin;
 
 use Axioma\SettingsBundle\Model\SettingInterface;
-use Sonata\AdminBundle\Admin\Admin;
+use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
 use Sonata\AdminBundle\Form\FormMapper;
@@ -13,7 +13,7 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 /**
  * Setting administer
  */
-class SettingsAdmin extends Admin
+class SettingsAdmin extends AbstractAdmin
 {
     protected $baseRouteName = 'settings';
     protected $baseRoutePattern = 'settings';
