@@ -53,7 +53,7 @@ You should have SonataAdminBundle installed and configured before using this bun
 #### 1. Add line to the block "require":
 
 ```yaml
-"axioma/settings-bundle": "~2.2"
+"axioma/settings-bundle": "~3.2"
 ```
 
 #### 2. Add "repositories" block if not exists or add line to existing:
@@ -80,10 +80,6 @@ composer update axioma/settings-bundle
 ```php
 new Axioma\SettingsBundle\SettingsBundle(),
 ```
-
-For MongoDB installation, the line above should be placed before  
-`new Sonata\AdminBundle\SonataAdminBundle()` expression.  
-This is because of compiler pass priority issue.
 
 #### 5. Install new assets
 
