@@ -24,5 +24,13 @@ class SettingsExtension extends Extension
 
         $loader = new Loader\YamlFileLoader($container, new FileLocator(__DIR__.'/../Resources/config'));
         $loader->load('services.yml');
+
+        $container
+            ->register(
+                'axioma.settings.admin.extension.orm',
+                'Axioma\SettingsBundle\Admin\Extension\SettingsAdminORMExtension'
+            )
+            ->addTag('sonata.admin.extension', array('target' => 'axioma.settings.admin.settings'))
+            ->setPublic(false);
     }
 }
