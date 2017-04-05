@@ -84,19 +84,19 @@ new Axioma\SettingsBundle\SettingsBundle(),
 #### 5. Install new assets
 
 ```bash
-php app/console assets:install web --symlink
+php bin/console assets:install web --symlink
 ```
 
 #### 6. Update database schema
 
 ```bash
-php app/console doctrine:schema:update --force
+php bin/console doctrine:schema:update --force
 ```
 
 For MongoDB installation, run the following instead of above command:
 
 ```bash
-php app/console doctrine:mongodb:schema:update --force
+php bin/console doctrine:mongodb:schema:update --force
 ```
 
 #### 7. (Optionally) Add parameter to your services.yml
