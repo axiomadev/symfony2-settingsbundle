@@ -11,7 +11,7 @@
         }
     ],
     "require": {
-        "php": "^5.3.3",
+        "php": "^5.3.3 || ^7.0",
         "doctrine/common": "^2.2",
         "sonata-project/admin-bundle": "^3.1",
         "symfony/config": "^3.0",
