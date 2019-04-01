@@ -66,9 +66,10 @@ class SettingsLoader
             // Load from database storage
 
             $value = $this->repository->findOneByKey($key);
-            $this->repository->getManager()->refresh($value);
 
             if ($value) {
+                $this->repository->getManager()->refresh($value);
+            
                 // Save value to cache storage
                 $this->save($key, $value->getValue());
                 return $value->getValue();
