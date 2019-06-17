@@ -17,9 +17,9 @@
         "symfony/config": "^4.3",
         "symfony/dependency-injection": "^4.3",
         "symfony/doctrine-bridge": "^4.3",
-        "symfony/http-kernel": "^2.3",
-        "symfony/security": "^2.3",
-        "symfony/validator": "^2.3"
+        "symfony/http-kernel": "^4.3",
+        "symfony/security": "^4.3",
+        "symfony/validator": "^4.3"
     },
     "suggest": {
         "doctrine/doctrine-fixtures-bundle": "Allow to populate settings using PHP file. See example in FixtureExample/LoadSetting.php",
