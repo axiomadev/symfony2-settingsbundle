@@ -16,7 +16,7 @@
         "sonata-project/admin-bundle": "^2.2 || ^3.1",
         "symfony/config": "^4.3",
         "symfony/dependency-injection": "^4.3",
-        "symfony/doctrine-bridge": "^2.3",
+        "symfony/doctrine-bridge": "^4.3",
         "symfony/http-kernel": "^2.3",
         "symfony/security": "^2.3",
         "symfony/validator": "^2.3"
