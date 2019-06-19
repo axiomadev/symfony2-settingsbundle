@@ -3,6 +3,8 @@
 namespace Axioma\SettingsBundle\Twig;
 
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Twig\TwigFilter;
+use Twig\TwigFunction;
 
 /**
  * Twig core extension
@@ -30,7 +32,7 @@ class CoreExtension extends \Twig_Extension
     public function getFunctions()
     {
         return array(
-            'get_setting' => new \Twig_Function_Method($this, 'getSetting')
+            'get_setting' => new TwigFunction('getSetting')
         );
     }
 
@@ -40,7 +42,7 @@ class CoreExtension extends \Twig_Extension
     public function getFilters()
     {
         return array(
-            'trans_entity' => new \Twig_Filter_Method($this, 'transEntity')
+            'trans_entity' => new TwigFilter('transEntity')
         );
     }
 

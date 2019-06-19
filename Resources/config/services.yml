@@ -25,20 +25,21 @@ services:
 
     axioma.settings:
         class: Axioma\SettingsBundle\Core\SettingsLoader
-        arguments: [@axioma.settings.repository, @axioma.settings.cache_provider]
+        arguments: ['@axioma.settings.repository', '@axioma.settings.cache_provider']
+        public: true
 
     axioma.settings.repository:
         class: Axioma\SettingsBundle\Core\Repository
-        arguments: [@service_container, %axioma.settings.manager_type%, %axioma.settings.class%]
+        arguments: ['@service_container', '%axioma.settings.manager_type%', '%axioma.settings.class%']
 
     axioma.settings.admin.settings:
         class: Axioma\SettingsBundle\Admin\SettingsAdmin
         tags:
-          - { name: sonata.admin, manager_type: orm, group: %axioma.settings.admin.group%, label: %axioma.settings.admin.label% }
-        arguments: [null, %axioma.settings.class%, SonataAdminBundle:CRUD]
+          - { name: sonata.admin, manager_type: orm, group: '%axioma.settings.admin.group%', label: '%axioma.settings.admin.label%' }
+        arguments: [null, '%axioma.settings.class%', SonataAdminBundle:CRUD]
 
     axioma.settings.twig.core_extension:
         class: Axioma\SettingsBundle\Twig\CoreExtension
-        arguments: [ @service_container ]
+        arguments: [ '@service_container' ]
         tags:
             - { name: twig.extension }

@@ -2,18 +2,21 @@
 
 namespace Axioma\SettingsBundle\Admin;
 
+use Axioma\SettingsBundle\Entity\Setting;
 use Axioma\SettingsBundle\Model\SettingInterface;
-use Sonata\AdminBundle\Admin\Admin;
+use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
 use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Route\RouteCollection;
+use Symfony\Component\Form\Extension\Core\Type\HiddenType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 
 /**
  * Setting administer
  */
-class SettingsAdmin extends Admin
+class SettingsAdmin extends AbstractAdmin
 {
     protected $baseRouteName = 'settings';
     protected $baseRoutePattern = 'settings';
@@ -132,7 +135,7 @@ class SettingsAdmin extends Admin
         $keyAttr = $canEditKey ? array() : array('readonly' => 'readonly');
         $formMapper->add(
             'key',
-            'text',
+            TextType::class,
             array(
                 'label' => 'admin.settings.key',
                 'attr'  => $keyAttr,
@@ -184,7 +187,7 @@ class SettingsAdmin extends Admin
             )
         );
 
-        $formMapper->add('type', 'hidden');
+        $formMapper->add('type', HiddenType::class);
     }
 
     /**
@@ -192,7 +195,7 @@ class SettingsAdmin extends Admin
      */
     public function preUpdate($object)
     {
-        /** @var $object \Axioma\Entity\Setting */
+        /** @var $object Setting */
         $this->getConfigurationPool()
             ->getContainer()
             ->get('axioma.settings')
