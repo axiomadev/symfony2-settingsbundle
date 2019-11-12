@@ -14,12 +14,12 @@
         "php": "^5.3.3 || ^7.0",
         "doctrine/common": "^2.2",
         "sonata-project/admin-bundle": "^2.2 || ^3.1",
-        "symfony/config": "^4.3",
-        "symfony/dependency-injection": "^4.3",
-        "symfony/doctrine-bridge": "^4.3",
-        "symfony/http-kernel": "^4.3",
-        "symfony/security": "^4.3",
-        "symfony/validator": "^4.3"
+        "symfony/config": "^2.8 || ^3.0 || ^4.3",
+        "symfony/dependency-injection": "^2.8 || ^3.0 || ^4.3",
+        "symfony/doctrine-bridge": "^2.8 || ^3.0 || ^4.3",
+        "symfony/http-kernel": "^2.8 || ^3.0 || ^4.3",
+        "symfony/security": "^2.8 || ^3.0 || ^4.3",
+        "symfony/validator": "^2.8 || ^3.0 || ^4.3"
     },
     "suggest": {
         "doctrine/doctrine-fixtures-bundle": "Allow to populate settings using PHP file. See example in FixtureExample/LoadSetting.php",
