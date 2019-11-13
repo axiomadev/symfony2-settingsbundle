@@ -32,7 +32,7 @@ class CoreExtension extends \Twig_Extension
     public function getFunctions()
     {
         return array(
-            'get_setting' => new TwigFunction('getSetting')
+            'get_setting' => new TwigFunction('get_setting')
         );
     }
 
@@ -42,7 +42,7 @@ class CoreExtension extends \Twig_Extension
     public function getFilters()
     {
         return array(
-            'trans_entity' => new TwigFilter('transEntity')
+            'trans_entity' => new TwigFilter('trans_entity')
         );
     }
 
