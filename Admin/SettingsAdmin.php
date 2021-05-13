@@ -4,11 +4,13 @@ namespace Axioma\SettingsBundle\Admin;
 
 use Axioma\SettingsBundle\Entity\Setting;
 use Axioma\SettingsBundle\Model\SettingInterface;
+use Psr\Container\ContainerInterface;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
 use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Route\RouteCollection;
+use Sonata\AdminBundle\Route\RouteCollectionInterface;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
@@ -28,19 +30,25 @@ class SettingsAdmin extends AbstractAdmin
     protected $allowDeleteSystem = false;
     protected $allowEditKeySystem = true;
 
+    private ContainerInterface $container;
+
     /**
      * {@inheritdoc}
      */
-    public function configure()
+    public function configure(): void
     {
         parent::configure();
 
-        $container = $this->getConfigurationPool()->getContainer();
-        $this->allowCreate = $container->getParameter('axioma.settings.allow_create');
-        $this->allowDelete = $container->getParameter('axioma.settings.allow_delete');
-        $this->allowEditKey = $container->getParameter('axioma.settings.allow_edit_key');
-        $this->allowDeleteSystem = $container->getParameter('axioma.settings.allow_delete_system');
-        $this->allowEditKeySystem = $container->getParameter('axioma.settings.allow_edit_key_system');
+        $this->allowCreate = $this->container->getParameter('axioma.settings.allow_create');
+        $this->allowDelete = $this->container->getParameter('axioma.settings.allow_delete');
+        $this->allowEditKey = $this->container->getParameter('axioma.settings.allow_edit_key');
+        $this->allowDeleteSystem = $this->container->getParameter('axioma.settings.allow_delete_system');
+        $this->allowEditKeySystem = $this->container->getParameter('axioma.settings.allow_edit_key_system');
+    }
+
+    public function setContainer(ContainerInterface $container)
+    {
+        $this->container = $container;
     }
 
     public function getIcon()
@@ -51,12 +59,12 @@ class SettingsAdmin extends AbstractAdmin
     /**
      * {@inheritDoc}
      */
-    public function getBatchActions()
+    public function getBatchActions(): array
     {
         return array();
     }
 
-    public function canDelete(SettingInterface $object)
+    public function canDelete(SettingInterface $object): bool
     {
         return $this->allowDelete && !$object->getIsSystem()
             || $this->allowDeleteSystem && $object->getIsSystem();
@@ -65,7 +73,7 @@ class SettingsAdmin extends AbstractAdmin
     /**
      * {@inheritdoc}
      */
-    public function preRemove($object)
+    public function preRemove(object $object): void
     {
         if (!$this->canDelete($object)) {
             throw new AccessDeniedException();
@@ -75,20 +83,31 @@ class SettingsAdmin extends AbstractAdmin
     /**
      * {@inheritDoc}
      */
-    protected function configureDatagridFilters(DatagridMapper $mapper)
+    public function preUpdate(object $object): void
     {
+        /** @var $object Setting */
+        $this->container->get('axioma.settings')->remove($object->getKey());
     }
 
     /**
      * {@inheritDoc}
      */
-    protected function configureListFields(ListMapper $listMapper)
+    protected function configureDatagridFilters(DatagridMapper $filter): void
     {
-        $listMapper
-            ->add(
-                'key',
+        $filter
+            ->add('key');
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    protected function configureListFields(ListMapper $list): void
+    {
+        $list
+            ->add('key',
                 null,
                 array(
+                    'accessor' => 'getKey',
                     'label'    => 'admin.settings.key',
                     'sortable' => false,
                 )
@@ -115,7 +134,7 @@ class SettingsAdmin extends AbstractAdmin
                 array(
                     'actions' => array(
                         'edit'   => array(),
-                        'delete' => array('template' => 'SettingsBundle:CRUD:list__action_delete.html.twig'),
+                        'delete' => array('template' => '@Settings/CRUD/list__action_delete.html.twig'),
                     ),
                 )
             );
@@ -124,7 +143,7 @@ class SettingsAdmin extends AbstractAdmin
     /**
      * {@inheritDoc}
      */
-    protected function configureFormFields(FormMapper $formMapper)
+    protected function configureFormFields(FormMapper $form): void
     {
         $subject = $this->getSubject();
 
@@ -133,7 +152,7 @@ class SettingsAdmin extends AbstractAdmin
             || $this->allowEditKey && !$subject->getIsSystem()
             || $this->allowEditKeySystem && $subject->getIsSystem();
         $keyAttr = $canEditKey ? array() : array('readonly' => 'readonly');
-        $formMapper->add(
+        $form->add(
             'key',
             TextType::class,
             array(
@@ -148,7 +167,7 @@ class SettingsAdmin extends AbstractAdmin
             case 'wysiwyg':
                 // support IvoryCKEditorBundle
                 if ($this->getConfigurationPool()->getContainer()->has('ivory_ck_editor.form.type')) {
-                    $formMapper->add(
+                    $form->add(
                         'value',
                         'ckeditor',
                         array(
@@ -156,7 +175,7 @@ class SettingsAdmin extends AbstractAdmin
                         )
                     );
                 } else {
-                    $formMapper->add(
+                    $form->add(
                         'value',
                         'textarea',
                         array(
@@ -168,7 +187,7 @@ class SettingsAdmin extends AbstractAdmin
                 break;
 
             default:
-                $formMapper->add(
+                $form->add(
                     'value',
                     null,
                     array(
@@ -178,7 +197,7 @@ class SettingsAdmin extends AbstractAdmin
         }
 
         // Add Description field
-        $formMapper->add(
+        $form->add(
             'description',
             null,
             array(
@@ -187,25 +206,13 @@ class SettingsAdmin extends AbstractAdmin
             )
         );
 
-        $formMapper->add('type', HiddenType::class);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function preUpdate($object)
-    {
-        /** @var $object Setting */
-        $this->getConfigurationPool()
-            ->getContainer()
-            ->get('axioma.settings')
-            ->remove($object->getKey());
+        $form->add('type', HiddenType::class);
     }
 
     /**
      * {@inheritdoc}
      */
-    protected function configureRoutes(RouteCollection $collection)
+    protected function configureRoutes(RouteCollectionInterface $collection): void
     {
         if (!$this->allowCreate) {
             $collection->remove('create');

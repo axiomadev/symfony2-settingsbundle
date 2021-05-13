@@ -2,17 +2,17 @@
 
 namespace Axioma\SettingsBundle\Admin\Extension;
 
-use Sonata\AdminBundle\Admin\AdminExtension;
+use Sonata\AdminBundle\Admin\AbstractAdminExtension;
 use Sonata\AdminBundle\Admin\AdminInterface;
 use Sonata\AdminBundle\Datagrid\ProxyQueryInterface;
 
-class SettingsAdminORMExtension extends AdminExtension
+class SettingsAdminORMExtension extends AbstractAdminExtension
 {
     /**
      * {@inheritdoc}
      */
-    public function configureQuery(AdminInterface $admin, ProxyQueryInterface $query, $context = 'list')
+    public function configureQuery(AdminInterface $admin, ProxyQueryInterface $query): void
     {
-        return $query->where('o.isVisible = 1');
+        $query->where('o.isVisible = 1');
     }
 }

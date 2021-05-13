@@ -34,9 +34,11 @@ services:
 
     axioma.settings.admin.settings:
         class: Axioma\SettingsBundle\Admin\SettingsAdmin
+        arguments: [null, '%axioma.settings.class%', null]
+        calls:
+            - [setContainer, ['@service_container']]
         tags:
-          - { name: sonata.admin, manager_type: orm, group: '%axioma.settings.admin.group%', label: '%axioma.settings.admin.label%' }
-        arguments: [null, '%axioma.settings.class%', SonataAdminBundle:CRUD]
+            - { name: sonata.admin, manager_type: orm, group: '%axioma.settings.admin.group%', label: '%axioma.settings.admin.label%' }
 
     axioma.settings.twig.core_extension:
         class: Axioma\SettingsBundle\Twig\CoreExtension

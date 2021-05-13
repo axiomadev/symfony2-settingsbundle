@@ -14,6 +14,8 @@ use Symfony\Component\DependencyInjection\Loader;
  */
 class SettingsExtension extends Extension
 {
+    public const ALIAS = 'axioma_settings';
+
     /**
      * {@inheritDoc}
      */
