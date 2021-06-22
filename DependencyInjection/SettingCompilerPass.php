@@ -11,15 +11,9 @@ class SettingCompilerPass implements CompilerPassInterface
     {
         $managerType = $container->getParameter('axioma.settings.manager_type');
 
-        if ($managerType == 'orm') {
-            $container
-                ->register(
-                    'axioma.settings.admin.extension.orm',
-                    'Axioma\SettingsBundle\Admin\Extension\SettingsAdminORMExtension'
-                )
-                ->addTag('sonata.admin.extension', array('target' => 'axioma.settings.admin.settings'))
-                ->setPublic(false);
-        } elseif ($managerType == 'odm') {
+        if ($managerType == 'odm') {
+            $container->removeDefinition('axioma.settings.admin.extension.orm');
+
             $container
                 ->register(
                     'axioma.settings.admin.extension.odm',

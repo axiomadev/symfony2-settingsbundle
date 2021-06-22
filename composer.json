@@ -13,13 +13,13 @@
     "require": {
         "php": "^5.3.3 || ^7.0",
         "doctrine/common": "^2.2",
-        "sonata-project/admin-bundle": "^3.1",
-        "symfony/config": "^3.0",
-        "symfony/dependency-injection": "^3.2",
-        "symfony/doctrine-bridge": "^3.0",
-        "symfony/http-kernel": "^3.0",
-        "symfony/security": "^3.0",
-        "symfony/validator": "^3.0"
+        "sonata-project/admin-bundle": "^2.2 || ^3.1",
+        "symfony/config": "^4.3",
+        "symfony/dependency-injection": "^4.3",
+        "symfony/doctrine-bridge": "^4.3",
+        "symfony/http-kernel": "^4.3",
+        "symfony/security": "^4.3",
+        "symfony/validator": "^4.3"
     },
     "suggest": {
         "doctrine/doctrine-fixtures-bundle": "Allow to populate settings using PHP file. See example in FixtureExample/LoadSetting.php",
@@ -34,8 +34,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-2.x": "2.2.x-dev",
-            "dev-master": "3.2.x-dev"
+            "dev-master": "2.2.x-dev"
         }
     },
 
