@@ -2,7 +2,7 @@
 
 namespace Axioma\SettingsBundle\Core;
 
-use Doctrine\Common\Cache\Cache;
+use Symfony\Contracts\Cache\CacheInterface;
 
 /**
  * Settings loader
@@ -22,7 +22,7 @@ class SettingsLoader
     protected $repository;
 
     /**
-     * @var Cache
+     * @var CacheInterface
      */
     protected $cacheProvider;
 
@@ -30,9 +30,9 @@ class SettingsLoader
      * Construct
      *
      * @param Repository $repository
-     * @param Cache $cacheProvider
+     * @param CacheInterface $cacheProvider
      */
-    public function __construct(Repository $repository, Cache $cacheProvider)
+    public function __construct(Repository $repository, CacheInterface $cacheProvider)
     {
         $this->repository = $repository;
         $this->cacheProvider = $cacheProvider;
@@ -69,7 +69,7 @@ class SettingsLoader
 
             if ($value) {
                 $this->repository->getManager()->refresh($value);
-            
+
                 // Save value to cache storage
                 $this->save($key, $value->getValue());
                 return $value->getValue();

@@ -19,9 +19,7 @@ parameters:
 
 services:
     axioma.settings.cache_provider:
-        class: Doctrine\Common\Cache\ArrayCache
-        calls:
-            - [setNamespace, ['settings']]
+        class: Symfony\Component\Cache\Adapter\ArrayAdapter
 
     axioma.settings:
         class: Axioma\SettingsBundle\Core\SettingsLoader
