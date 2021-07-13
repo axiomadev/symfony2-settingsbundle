@@ -2,7 +2,7 @@
 
 namespace Axioma\SettingsBundle\Core;
 
-use Symfony\Contracts\Cache\CacheInterface;
+use Symfony\Component\Cache\Adapter\ArrayAdapter;
 
 /**
  * Settings loader
@@ -22,7 +22,7 @@ class SettingsLoader
     protected $repository;
 
     /**
-     * @var CacheInterface
+     * @var ArrayAdapter
      */
     protected $cacheProvider;
 
@@ -30,9 +30,9 @@ class SettingsLoader
      * Construct
      *
      * @param Repository $repository
-     * @param CacheInterface $cacheProvider
+     * @param ArrayAdapter $cacheProvider
      */
-    public function __construct(Repository $repository, CacheInterface $cacheProvider)
+    public function __construct(Repository $repository, ArrayAdapter $cacheProvider)
     {
         $this->repository = $repository;
         $this->cacheProvider = $cacheProvider;
@@ -59,24 +59,20 @@ class SettingsLoader
      */
     protected function load($key, $default)
     {
-        if ($this->cacheProvider->contains($key)) {
-            // Load from cache storage
-            return $this->cacheProvider->fetch($key);
-        } else {
-            // Load from database storage
+        return $this->cacheProvider->get(
+            $key,
+            function ($item, $save) use ($key, $default) {
+                // Load from database storage
+                $value = $this->repository->findOneByKey($key);
 
-            $value = $this->repository->findOneByKey($key);
+                if ($value) {
+                    $this->repository->getManager()->refresh($value);
+                    return $value->getValue();
+                }
 
-            if ($value) {
-                $this->repository->getManager()->refresh($value);
-
-                // Save value to cache storage
-                $this->save($key, $value->getValue());
-                return $value->getValue();
+                return $default;
             }
-        }
-
-        return $default;
+        );
     }
 
     /**
@@ -89,13 +85,11 @@ class SettingsLoader
      */
     protected function save($key, $value, $lifeTime = self::DEFAULT_LIFE_TIME)
     {
-        if ($this->cacheProvider->contains($key)) {
-            // Remove old value
-            $this->cacheProvider->delete($key);
-        }
-
+        $item = $this->cacheProvider->getItem($key);
+        $item->set($value);
+        $item->expiresAfter(new \DateInterval('PT' . $lifeTime .'S'));
         // Set value to cache
-        return $this->cacheProvider->save($key, $value, $lifeTime);
+        return $this->cacheProvider->save($item);
     }
 
     /**
@@ -106,10 +100,6 @@ class SettingsLoader
      */
     public function remove($key)
     {
-        if ($this->cacheProvider->contains($key)) {
-            return $this->cacheProvider->delete($key);
-        }
-
-        return true;
+        return $this->cacheProvider->deleteItem($key);
     }
 }
