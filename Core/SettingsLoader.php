@@ -2,7 +2,7 @@
 
 namespace Axioma\SettingsBundle\Core;
 
-use Doctrine\Common\Cache\Cache;
+use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 
 /**
  * Settings loader
@@ -29,25 +29,39 @@ class SettingsLoader
     /**
      * Construct
      *
-     * @param Repository $repository
-     * @param Cache $cacheProvider
+     * @param Repository        $repository
      */
-    public function __construct(Repository $repository, Cache $cacheProvider)
+    public function __construct(Repository $repository)
     {
         $this->repository = $repository;
-        $this->cacheProvider = $cacheProvider;
+        $this->cacheProvider = new FilesystemAdapter();
     }
 
     /**
      * Get setting value
      *
-     * @param string $key
-     * @param mixed $default
+     * @param  string $key
+     * @param  mixed  $default
      * @return mixed
      */
     public function get($key, $default = null)
     {
-        return $this->load($key, $default);
+        return $this->load($key, $default)->get();
+    }
+
+    /**
+     * Remove setting from cache storage
+     *
+     * @param string $key
+     * @return bool
+     */
+    public function remove($key)
+    {
+        if ($this->cacheProvider->hasItem($key)) {
+            return $this->cacheProvider->delete($key);
+        }
+
+        return true;
     }
 
     /**
@@ -59,21 +73,18 @@ class SettingsLoader
      */
     protected function load($key, $default)
     {
-        if ($this->cacheProvider->contains($key)) {
-            // Load from cache storage
-            return $this->cacheProvider->fetch($key);
-        } else {
-            // Load from database storage
+        if ($this->cacheProvider->hasItem($key)) {
+            return $this->cacheProvider->getItem($key);
+        }
 
-            $value = $this->repository->findOneByKey($key);
+        $value = $this->repository->findOneByKey($key);
 
-            if ($value) {
-                $this->repository->getManager()->refresh($value);
-            
-                // Save value to cache storage
-                $this->save($key, $value->getValue());
-                return $value->getValue();
-            }
+        if ($value) {
+            $this->repository->getManager()->refresh($value);
+
+            // Save value to cache storage
+            $this->save($key, $value->getValue());
+            return $value->getValue();
         }
 
         return $default;
@@ -83,33 +94,20 @@ class SettingsLoader
      * Save setting value
      *
      * @param string $key
-     * @param mixed $value
-     * @param int $lifeTime
+     * @param mixed  $value
+     * @param int    $lifeTime
      * @return bool
      */
     protected function save($key, $value, $lifeTime = self::DEFAULT_LIFE_TIME)
     {
-        if ($this->cacheProvider->contains($key)) {
+        if ($this->cacheProvider->hasItem($key)) {
             // Remove old value
             $this->cacheProvider->delete($key);
         }
 
-        // Set value to cache
-        return $this->cacheProvider->save($key, $value, $lifeTime);
-    }
-
-    /**
-     * Remove setting from cache storage
-     *
-     * @param string $key
-     * @return bool
-     */
-    public function remove($key)
-    {
-        if ($this->cacheProvider->contains($key)) {
-            return $this->cacheProvider->delete($key);
-        }
-
-        return true;
+        $item = $this->cacheProvider->getItem($key);
+        $item->set($value);
+        $item->expiresAfter($lifeTime);
+        return $this->cacheProvider->save($item);
     }
 }

@@ -46,12 +46,12 @@ class SettingsAdmin extends AbstractAdmin
         $this->allowEditKeySystem = $this->container->getParameter('axioma.settings.allow_edit_key_system');
     }
 
-    public function setContainer(ContainerInterface $container)
+    public function setContainer(ContainerInterface $container): void
     {
         $this->container = $container;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'bundles/settings/icons/settings.png';
     }
@@ -59,7 +59,7 @@ class SettingsAdmin extends AbstractAdmin
     /**
      * {@inheritDoc}
      */
-    public function getBatchActions(): array
+    public function configureBatchActions(array $actions): array
     {
         return array();
     }
@@ -129,8 +129,8 @@ class SettingsAdmin extends AbstractAdmin
                 )
             )
             ->add(
-                '_action',
-                '_action',
+                ListMapper::NAME_ACTIONS,
+                null,
                 array(
                     'actions' => array(
                         'edit'   => array(),

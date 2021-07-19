@@ -18,14 +18,9 @@ parameters:
     axioma.settings.allow_edit_key_system: false
 
 services:
-    axioma.settings.cache_provider:
-        class: Doctrine\Common\Cache\ArrayCache
-        calls:
-            - [setNamespace, ['settings']]
-
     axioma.settings:
         class: Axioma\SettingsBundle\Core\SettingsLoader
-        arguments: ['@axioma.settings.repository', '@axioma.settings.cache_provider']
+        arguments: ['@axioma.settings.repository']
         public: true
 
     axioma.settings.repository:
