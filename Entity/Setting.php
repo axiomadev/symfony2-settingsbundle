@@ -117,7 +117,7 @@ class Setting implements SettingInterface
     /**
      * Set value
      *
-     * @param string $value
+     * @param mixed $value
      * @return Setting
      */
     public function setValue($value)
