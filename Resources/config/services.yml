@@ -16,11 +16,20 @@ parameters:
     axioma.settings.allow_delete_system: false
     # Ability to change key of system setting.
     axioma.settings.allow_edit_key_system: false
+    # Default amount of seconds to store settings in cache. Set to zero to store infinitely.
+    axioma.settings.cache.lifetime: 3600
 
 services:
+    axioma.settings.cache_provider:
+        class: Symfony\Component\Cache\Adapter\ArrayAdapter
+        lazy: true
+
     axioma.settings:
         class: Axioma\SettingsBundle\Core\SettingsLoader
-        arguments: ['@axioma.settings.repository']
+        arguments:
+            - '@axioma.settings.repository'
+            - '@axioma.settings.cache_provider'
+            - '%axioma.settings.cache.lifetime%'
         public: true
 
     axioma.settings.repository:

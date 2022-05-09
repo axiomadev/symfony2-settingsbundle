@@ -2,31 +2,26 @@
 
 namespace Axioma\SettingsBundle\Core;
 
-use Symfony\Component\Cache\Adapter\FilesystemAdapter;
+use Psr\Cache\CacheItemPoolInterface;
+use Psr\Cache\InvalidArgumentException;
 
 /**
  * Settings loader
- *
- * In cache provider must use namespace (Example: "settings_")
- * Each cache provider in Doctrine system have a namespace option
- *
- * @todo: Use static cache?
  */
 class SettingsLoader
 {
-    const DEFAULT_LIFE_TIME = 3600;
-    protected Repository $repository;
-    protected FilesystemAdapter $cacheProvider;
+    protected RepositoryInterface $repository;
+    protected CacheItemPoolInterface $cacheProvider;
+    protected int $cacheLifetime;
 
-    /**
-     * Construct
-     *
-     * @param Repository $repository
-     */
-    public function __construct(Repository $repository)
-    {
+    public function __construct(
+        RepositoryInterface $repository,
+        CacheItemPoolInterface $cacheProvider,
+        int $cacheLifetime
+    ) {
         $this->repository = $repository;
-        $this->cacheProvider = new FilesystemAdapter('settings');
+        $this->cacheProvider = $cacheProvider;
+        $this->cacheLifetime = $cacheLifetime;
     }
 
     /**
@@ -49,11 +44,11 @@ class SettingsLoader
      */
     public function remove(string $key): bool
     {
-        if ($this->cacheProvider->hasItem($key)) {
-            return $this->cacheProvider->delete($key);
+        try {
+            return $this->cacheProvider->deleteItem($key);
+        } catch (InvalidArgumentException $e) {
+            return false;
         }
-
-        return true;
     }
 
     /**
@@ -63,16 +58,21 @@ class SettingsLoader
      * @param mixed  $default
      * @return mixed
      */
-    protected function load($key, $default)
+    protected function load(string $key, $default)
     {
-        if ($this->cacheProvider->hasItem($key)) {
-            return $this->cacheProvider->getItem($key)->get();
+        try {
+            $item = $this->cacheProvider->getItem($key);
+
+            if ($item->isHit()) {
+                return $item->get();
+            }
+        } catch (InvalidArgumentException $e) {
         }
 
         $value = $this->repository->findOneByKey($key);
 
         if ($value) {
-            $this->repository->getManager()->refresh($value);
+            $this->repository->refresh($value);
 
             // Save value to cache storage
             $this->save($key, $value->getValue());
@@ -86,21 +86,27 @@ class SettingsLoader
     /**
      * Save setting value
      *
-     * @param string $key
-     * @param mixed  $value
-     * @param int    $lifeTime
+     * @param string   $key
+     * @param mixed    $value
+     * @param int|null $lifeTime
      * @return bool
      */
-    protected function save(string $key, $value, int $lifeTime = self::DEFAULT_LIFE_TIME): bool
+    protected function save(string $key, $value, ?int $lifeTime = null): bool
     {
-        if ($this->cacheProvider->hasItem($key)) {
-            $this->cacheProvider->delete($key);
+        try {
+            $this->cacheProvider->deleteItem($key);
+
+            $item = $this->cacheProvider->getItem($key);
+            $item->set($value);
+
+            $lifeTime = $lifeTime ?? $this->cacheLifetime;
+            if (0 !== $lifeTime) {
+                $item->expiresAfter($lifeTime);
+            }
+
+            return $this->cacheProvider->save($item);
+        } catch (InvalidArgumentException $e) {
+            return false;
         }
-
-        $item = $this->cacheProvider->getItem($key);
-        $item->set($value);
-        $item->expiresAfter($lifeTime);
-
-        return $this->cacheProvider->save($item);
     }
 }
