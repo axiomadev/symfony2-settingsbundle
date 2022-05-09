@@ -7,7 +7,7 @@ Features
 -------------
 
 - Adds fully functional section to the SonataAdmin
-- This bundle uses Doctrine cache to cache settings. 
+- This bundle uses PSR-6 to cache settings. 
 - Ability to get settings from container or in twig template
 
 Things to add:
@@ -40,7 +40,7 @@ Prerequisites
 6. Update database schema
 7. (Optionally) Change group for sonata dashboard
 8. (Optionally) Change label for sonata dashboard
-9. (Optionally) Change cache driver
+9. (Optionally) Change cache adapter
 10. Config
 11. Use it!
 
@@ -53,7 +53,7 @@ You should have SonataAdminBundle installed and configured before using this bun
 #### 1. Add line to the block "require":
 
 ```yaml
-"axioma/settings-bundle": "~2.2"
+"axioma/settings-bundle": "^5.2.0"
 ```
 
 #### 2. Add "repositories" block if not exists or add line to existing:
@@ -63,7 +63,7 @@ You should have SonataAdminBundle installed and configured before using this bun
     "repositories": [
         {
             "type": "composer",
-            "url": "http://packages.axioma.lv"
+            "url": "https://packages.axioma.lv"
         }
     ]
 }
@@ -115,18 +115,36 @@ axioma.settings.admin.group: 'Services'
 axioma.settings.admin.label: 'Settings'
 ```
 
-#### 9. (Optionally) Change cache driver
-Add config to your services.yml and change class to any other available driver.
+#### 9. (Optionally) Change cache adapter
+By default, the in-memory ArrayAdapter is used.  
+Add config to your services.yml and change class to any other available adapter.
 
-Available drivers: https://doctrine-orm.readthedocs.org/en/latest/reference/caching.html
-
+Available adapters: https://symfony.com/doc/5.4/components/cache.html#available-cache-adapters
 
 ```yaml
     axioma.settings.cache_provider:
-        class: Doctrine\Common\Cache\ArrayCache
-        calls:
-            - [setNamespace, ['settings']]
+        class: Symfony\Component\Cache\Adapter\FilesystemAdapter
+        arguments:
+            $namespace: settings
 ```
+
+In Symfony, you can use the pre-configured adapters:
+
+```yaml
+# config/packages/cache.yaml
+framework:
+    cache:
+        app: cache.adapter.filesystem
+    pools:
+        settings.cache:
+            adapter: cache.app
+```
+
+```yaml
+    axioma.settings.cache_provider:
+        alias: settings.cache
+```
+
 #### 10. Config
 
 Here is all available parameters and their default values.  
@@ -150,6 +168,8 @@ Here is all available parameters and their default values.
     axioma.settings.allow_delete_system: false
     # Ability to change key of system setting.
     axioma.settings.allow_edit_key_system: false
+    # Default amount of seconds to store settings in cache. Set to zero to store infinitely.
+    axioma.settings.cache.lifetime: 3600
 ```
 
 If you are using MongoDB, please add the following parameters:

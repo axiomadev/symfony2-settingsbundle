@@ -11,9 +11,11 @@
         }
     ],
     "require": {
-        "php": "^7.0",
+        "php": "^7.4 || ^8.0",
         "doctrine/common": ">2.2, <3.2",
-        "sonata-project/admin-bundle": "^4@dev",
+        "psr/cache": "^1.0|^2.0",
+        "sonata-project/admin-bundle": "^4.0",
+        "symfony/cache": "^5.1",
         "symfony/config": "^5.1",
         "symfony/dependency-injection": "^5.1",
         "symfony/doctrine-bridge": "^5.1",
@@ -29,7 +31,10 @@
     "autoload": {
         "psr-0": {
             "Axioma\\SettingsBundle": ""
-        }
+        },
+        "exclude-from-classmap": [
+            "/Tests/"
+        ]
     },
     "extra": {
         "branch-alias": {
