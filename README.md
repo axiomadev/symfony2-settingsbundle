@@ -40,9 +40,10 @@ Prerequisites
 6. Update database schema
 7. (Optionally) Change group for sonata dashboard
 8. (Optionally) Change label for sonata dashboard
-9. (Optionally) Change cache adapter
-10. Config
-11. Use it!
+9. (Optionally) Enable lock protection
+10. (Optionally) Change cache adapter
+11. Config
+12. Use it!
 
 ***
 
@@ -115,7 +116,19 @@ axioma.settings.admin.group: 'Services'
 axioma.settings.admin.label: 'Settings'
 ```
 
-#### 9. (Optionally) Change cache adapter
+#### 9. (Optionally) Enable lock protection
+
+Setting entity supports optimistic locking.
+You can enable lock protection if you use SonataDoctrineORMAdminBundle.
+
+```yaml
+# config/packages/sonata_admin.yaml
+sonata_admin:
+    options:
+        lock_protection: true
+```
+
+#### 10. (Optionally) Change cache adapter
 By default, the in-memory ArrayAdapter is used.  
 Add config to your services.yml and change class to any other available adapter.
 
@@ -145,7 +158,7 @@ framework:
         alias: settings.cache
 ```
 
-#### 10. Config
+#### 11. Config
 
 Here is all available parameters and their default values.  
  Put parameters in config.yml in order to keep them under version control. 
@@ -179,7 +192,7 @@ If you are using MongoDB, please add the following parameters:
     axioma.settings.manager_type: odm
 ```
 
-#### 11. Use it!
+#### 12. Use it!
 You can use it in two ways. Directly from container or using twig extension.
 
 
