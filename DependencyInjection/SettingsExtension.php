@@ -2,7 +2,11 @@
 
 namespace Axioma\SettingsBundle\DependencyInjection;
 
+use Axioma\SettingsBundle\Core\Repository;
+use Axioma\SettingsBundle\Entity\EntityRepository;
+use Axioma\SettingsBundle\Transformer\SettingsTransformerInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\HttpKernel\DependencyInjection\Extension;
 use Symfony\Component\DependencyInjection\Loader;
@@ -34,5 +38,8 @@ class SettingsExtension extends Extension
             )
             ->addTag('sonata.admin.extension', array('target' => 'axioma.settings.admin.settings'))
             ->setPublic(false);
+
+        $container->registerForAutoconfiguration(SettingsTransformerInterface::class)
+            ->addTag('axioma_settings.settings_transformer');
     }
 }

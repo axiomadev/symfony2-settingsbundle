@@ -22,6 +22,10 @@
         "symfony/http-kernel": "^5.1",
         "symfony/validator": "^5.1"
     },
+    "require-dev": {
+        "escapestudios/symfony2-coding-standard": "^3.11",
+        "phpunit/phpunit": "^9.3.8"
+    },
     "suggest": {
         "doctrine/doctrine-fixtures-bundle": "Allow to populate settings using PHP file. See example in FixtureExample/LoadSetting.php",
         "doctrine/mongodb-odm": "Allow using MongoDB to store settings. Additionally doctrine/mongodb-odm-bundle is required.",
@@ -35,6 +39,11 @@
         "exclude-from-classmap": [
             "/Tests/"
         ]
+    },
+    "autoload-dev": {
+        "psr-0": {
+            "Axioma\\SettingsBundle\\Tests": "/Tests/"
+        }
     },
     "extra": {
         "branch-alias": {

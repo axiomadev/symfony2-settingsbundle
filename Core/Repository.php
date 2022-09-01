@@ -6,6 +6,9 @@ use Axioma\SettingsBundle\Model\SettingInterface;
 use Doctrine\Common\Persistence\ObjectManager;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
+/**
+ * @deprecated EntityRepository and DocumentRepository should be used instead
+ */
 final class Repository implements RepositoryInterface
 {
     /**
@@ -25,11 +28,9 @@ final class Repository implements RepositoryInterface
      * @param string $managerType
      * @param string $class
      */
-    public function __construct(ContainerInterface $container, $managerType, $class)
+    public function __construct($om, $class)
     {
-        $managerService = ($managerType == 'odm') ? 'doctrine_mongodb' : 'doctrine';
-
-        $this->om = $container->get($managerService)->getManager();
+        $this->om = $om;
         $this->class = $class;
     }
 
@@ -49,7 +50,7 @@ final class Repository implements RepositoryInterface
         return $this->om->getRepository($this->class);
     }
 
-    public function findOneByKey(string $key): ?SettingInterface
+    public function findOneByKey(string $key, ?int $lockVersion = null): ?SettingInterface
     {
         return $this->getRepository()->findOneBy(array('key' => $key));
     }
@@ -61,5 +62,15 @@ final class Repository implements RepositoryInterface
     public function refresh(SettingInterface $value)
     {
         $this->getManager()->refresh($value);
+    }
+
+    public function save(SettingInterface $value, bool $andFlush = true, ?int $version = null)
+    {
+        throw new \RuntimeException('Not implemented');
+    }
+
+    public function detach(SettingInterface $value)
+    {
+        throw new \RuntimeException('Not implemented');
     }
 }

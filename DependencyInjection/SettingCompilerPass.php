@@ -2,6 +2,8 @@
 
 namespace Axioma\SettingsBundle\DependencyInjection;
 
+use Axioma\SettingsBundle\Core\Repository;
+use Axioma\SettingsBundle\Entity\EntityRepository;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
@@ -27,6 +29,21 @@ class SettingCompilerPass implements CompilerPassInterface
             $sonataAdminTag['manager_type'] = 'doctrine_mongodb';
             $sonataAdminDef->clearTag('sonata.admin');
             $sonataAdminDef->addTag('sonata.admin', $sonataAdminTag);
+        }
+
+        $this->defineRepository($container, $managerType);
+    }
+
+    private function defineRepository($container, $managerType)
+    {
+        if ($managerType == 'odm') {
+            $container->register('axioma.settings.repository', Repository::class)
+                ->setArgument('$om', $container->findDefinition('doctrine_mongodb.odm.document_manager'))
+                ->setArgument('$class', $container->getParameter('axioma.settings.class'));
+        } else {
+            $container->register('axioma.settings.repository', EntityRepository::class)
+                ->setArgument('$entityManager', $container->findDefinition('doctrine.orm.entity_manager'))
+                ->setArgument('$class', $container->getParameter('axioma.settings.class'));
         }
     }
 }
