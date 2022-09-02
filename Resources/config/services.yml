@@ -87,3 +87,9 @@ services:
         arguments: [ '@axioma.settings.repository' ]
         tags:
             - { name: 'axioma_settings.settings_transformer', priority: -100 }
+
+    axioma.settings.transformer.integer_item_transformer:
+        class: Axioma\SettingsBundle\Transformer\IntegerItemTransformer
+        arguments: [ '@axioma.settings.repository' ]
+        tags:
+            - { name: 'axioma_settings.settings_transformer', priority: -100 }
