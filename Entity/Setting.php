@@ -3,6 +3,7 @@
 namespace Axioma\SettingsBundle\Entity;
 
 use Axioma\SettingsBundle\Model\SettingInterface;
+use Axioma\SettingsBundle\Model\VersionableInterface;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
@@ -12,7 +13,7 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
  * @ORM\Table(name="settings")
  * @UniqueEntity("key")
  */
-class Setting implements SettingInterface
+class Setting implements SettingInterface, VersionableInterface
 {
     /**
      * @ORM\Id
@@ -57,6 +58,12 @@ class Setting implements SettingInterface
      * @ORM\Column(name="is_system", type="boolean", options={"default": 0})
      */
     protected $isSystem = false;
+
+    /**
+     * @ORM\Column(type="integer")
+     * @ORM\Version
+     */
+    protected $version;
 
     /**
      * Get ID
@@ -212,5 +219,17 @@ class Setting implements SettingInterface
     public function getIsSystem()
     {
         return $this->isSystem;
+    }
+
+    public function setVersion($version)
+    {
+        $this->version = $version;
+
+        return $this;
+    }
+
+    public function getVersion()
+    {
+        return $this->version;
     }
 }

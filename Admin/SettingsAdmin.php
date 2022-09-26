@@ -12,6 +12,7 @@ use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Route\RouteCollection;
 use Sonata\AdminBundle\Route\RouteCollectionInterface;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
+use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 
@@ -184,6 +185,16 @@ class SettingsAdmin extends AbstractAdmin
                         )
                     );
                 }
+                break;
+
+            case 'int':
+                $form->add(
+                    'value',
+                    IntegerType::class,
+                    array(
+                        'label' => 'admin.settings.value',
+                    )
+                );
                 break;
 
             default:

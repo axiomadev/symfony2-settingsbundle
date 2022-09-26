@@ -27,10 +27,34 @@ services:
     axioma.settings:
         class: Axioma\SettingsBundle\Core\SettingsLoader
         arguments:
+            - '@axioma.settings.reader'
+        public: true
+
+    axioma.settings.reader:
+        class: Axioma\SettingsBundle\Core\SettingsReader
+        arguments: [ '@axioma.settings.persister' ]
+        public: true
+
+    Axioma\SettingsBundle\Core\SettingsReaderInterface: '@axioma.settings.reader'
+
+    axioma.settings.accessor:
+        class: Axioma\SettingsBundle\Core\SettingsAccessor
+        arguments:
+            - '@axioma.settings.persister'
+            - '@axioma.settings.transformer.settings_transformer'
+
+    Axioma\SettingsBundle\Core\SettingsAccessorInterface: '@axioma.settings.accessor'
+
+    axioma.settings.persister:
+        class: Axioma\SettingsBundle\Core\SettingsPersister
+        arguments:
             - '@axioma.settings.repository'
+            - '@axioma.settings.transformer.settings_transformer'
+            - '@axioma.settings.transformer.metadata_transformer'
             - '@axioma.settings.cache_provider'
             - '%axioma.settings.cache.lifetime%'
-        public: true
+
+    Axioma\SettingsBundle\Core\RepositoryInterface: '@axioma.settings.repository'
 
     axioma.settings.repository:
         class: Axioma\SettingsBundle\Core\Repository
@@ -49,3 +73,23 @@ services:
         arguments: [ '@service_container' ]
         tags:
             - { name: twig.extension }
+
+    axioma.settings.transformer.metadata_transformer:
+        class: Axioma\SettingsBundle\Transformer\MetadataTransformer
+
+    axioma.settings.transformer.settings_transformer:
+        class: Axioma\SettingsBundle\Transformer\SettingsTransformer
+        arguments: [ !tagged_iterator axioma_settings.settings_transformer ]
+        lazy: true
+
+    axioma.settings.transformer.settings_item_transformer:
+        class: Axioma\SettingsBundle\Transformer\SettingsItemTransformer
+        arguments: [ '@axioma.settings.repository' ]
+        tags:
+            - { name: 'axioma_settings.settings_transformer', priority: -100 }
+
+    axioma.settings.transformer.integer_item_transformer:
+        class: Axioma\SettingsBundle\Transformer\IntegerItemTransformer
+        arguments: [ '@axioma.settings.repository' ]
+        tags:
+            - { name: 'axioma_settings.settings_transformer', priority: -100 }
