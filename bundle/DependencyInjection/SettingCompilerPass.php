@@ -1,0 +1,55 @@
+<?php
+
+namespace Axioma\SettingsBundle\DependencyInjection;
+
+use Axioma\SettingsBundle\Admin\Extension\SettingsAdminMongoDBExtension;
+use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
+
+class SettingCompilerPass implements CompilerPassInterface
+{
+    private SettingsExtension $extension;
+
+    public function __construct(SettingsExtension $extension)
+    {
+        $this->extension = $extension;
+    }
+
+    public function process(ContainerBuilder $container)
+    {
+        $config = $this->extension->getConfig();
+        $coreConfig = $container->getExtension('settings_core')->getConfig();
+        $sonataAdminDef = $container->getDefinition('axioma.settings.admin.settings');
+        $sonataAdminDef->setArgument(1, $coreConfig['class']);
+        $sonataAdminDef->addMethodCall(
+            'setPermissions',
+            [
+                $config['allow_create'],
+                $config['allow_delete'],
+                $config['allow_edit_key'],
+                $config['allow_delete_system'],
+                $config['allow_edit_key_system']
+            ]
+        );
+        list($sonataAdminTag) = $sonataAdminDef->getTag('sonata.admin');
+        $sonataAdminTag['group'] = $config['group'];
+        $sonataAdminTag['label'] = $config['label'];
+
+        if ($coreConfig['manager_type'] == 'odm') {
+            $container->removeDefinition('axioma.settings.admin.extension.orm');
+
+            $container
+                ->register(
+                    'axioma.settings.admin.extension.odm',
+                    SettingsAdminMongoDBExtension::class
+                )
+                ->addTag('sonata.admin.extension', array('target' => 'axioma.settings.admin.settings'))
+                ->setPublic(false);
+
+            $sonataAdminTag['manager_type'] = 'doctrine_mongodb';
+        }
+
+        $sonataAdminDef->clearTag('sonata.admin');
+        $sonataAdminDef->addTag('sonata.admin', $sonataAdminTag);
+    }
+}

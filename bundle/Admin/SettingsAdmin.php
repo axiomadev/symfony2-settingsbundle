@@ -2,14 +2,13 @@
 
 namespace Axioma\SettingsBundle\Admin;
 
-use Axioma\SettingsBundle\Entity\Setting;
-use Axioma\SettingsBundle\Model\SettingInterface;
+use Axioma\SettingsCore\Model\SettingInterface;
+use Axioma\SettingsCoreBundle\Entity\Setting;
 use Psr\Container\ContainerInterface;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
 use Sonata\AdminBundle\Form\FormMapper;
-use Sonata\AdminBundle\Route\RouteCollection;
 use Sonata\AdminBundle\Route\RouteCollectionInterface;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
@@ -33,18 +32,13 @@ class SettingsAdmin extends AbstractAdmin
 
     private ContainerInterface $container;
 
-    /**
-     * {@inheritdoc}
-     */
-    public function configure(): void
+    public function setPermissions($allowCreate, $allowDelete, $allowEditKey, $allowDeleteSystem, $allowEditKeySystem): void
     {
-        parent::configure();
-
-        $this->allowCreate = $this->container->getParameter('axioma.settings.allow_create');
-        $this->allowDelete = $this->container->getParameter('axioma.settings.allow_delete');
-        $this->allowEditKey = $this->container->getParameter('axioma.settings.allow_edit_key');
-        $this->allowDeleteSystem = $this->container->getParameter('axioma.settings.allow_delete_system');
-        $this->allowEditKeySystem = $this->container->getParameter('axioma.settings.allow_edit_key_system');
+        $this->allowCreate = $allowCreate;
+        $this->allowDelete = $allowDelete;
+        $this->allowEditKey = $allowEditKey;
+        $this->allowDeleteSystem = $allowDeleteSystem;
+        $this->allowEditKeySystem = $allowEditKeySystem;
     }
 
     public function setContainer(ContainerInterface $container): void
@@ -87,7 +81,7 @@ class SettingsAdmin extends AbstractAdmin
     public function preUpdate(object $object): void
     {
         /** @var $object Setting */
-        $this->container->get('axioma.settings')->remove($object->getKey());
+        $this->container->get('axioma.settings.reader')->invalidateCache($object->getKey());
     }
 
     /**

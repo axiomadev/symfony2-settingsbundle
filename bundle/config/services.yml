@@ -1,0 +1,8 @@
+services:
+    axioma.settings.admin.settings:
+        class: Axioma\SettingsBundle\Admin\SettingsAdmin
+        arguments: [null, null, null]
+        calls:
+            - [setContainer, ['@service_container']]
+        tags:
+            - { name: sonata.admin, manager_type: orm }

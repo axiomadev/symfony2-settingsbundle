@@ -13,6 +13,6 @@ class SettingsAdminORMExtension extends AbstractAdminExtension
      */
     public function configureQuery(AdminInterface $admin, ProxyQueryInterface $query): void
     {
-        $query->where('o.isVisible = 1');
+        $query->where('o.isVisible = :isVisible')->setParameter('isVisible', true);
     }
 }

@@ -12,7 +12,7 @@
     ],
     "require": {
         "php": "^7.4 || ^8.0",
-        "doctrine/common": ">2.2, <3.2",
+        "doctrine/common": ">2.2",
         "psr/cache": "^1.0|^2.0",
         "sonata-project/admin-bundle": "^4.0",
         "symfony/cache": "^5.1",
@@ -20,12 +20,19 @@
         "symfony/dependency-injection": "^5.1",
         "symfony/doctrine-bridge": "^5.1",
         "symfony/http-kernel": "^5.1",
-        "symfony/validator": "^5.1"
+        "symfony/validator": "^5.1",
+        "axioma/settings-core-bundle": "@dev"
     },
     "require-dev": {
         "escapestudios/symfony2-coding-standard": "^3.11",
         "phpunit/phpunit": "^9.3.8"
     },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "/home/kate/workspace/axioma/settings-core-bundle"
+        }
+    ],
     "suggest": {
         "doctrine/doctrine-fixtures-bundle": "Allow to populate settings using PHP file. See example in FixtureExample/LoadSetting.php",
         "doctrine/mongodb-odm": "Allow using MongoDB to store settings. Additionally doctrine/mongodb-odm-bundle is required.",
@@ -33,15 +40,15 @@
         "doctrine/orm": "Allow using relational database to store settings. This is the common way"
     },
     "autoload": {
-        "psr-0": {
-            "Axioma\\SettingsBundle": ""
+        "psr-4": {
+            "Axioma\\SettingsBundle\\": "bundle"
         },
         "exclude-from-classmap": [
             "/Tests/"
         ]
     },
     "autoload-dev": {
-        "psr-0": {
+        "psr-4": {
             "Axioma\\SettingsBundle\\Tests": "/Tests/"
         }
     },
@@ -51,6 +58,5 @@
         }
     },
 
-    "target-dir": "Axioma/SettingsBundle",
     "minimum-stability": "stable"
 }
