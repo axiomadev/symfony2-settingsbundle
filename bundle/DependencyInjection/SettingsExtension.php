@@ -42,4 +42,9 @@ class SettingsExtension extends Extension
     {
         return $this->config;
     }
+
+    public function getAlias(): string
+    {
+        return self::ALIAS;
+    }
 }

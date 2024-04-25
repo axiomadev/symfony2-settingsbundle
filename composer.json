@@ -27,12 +27,6 @@
         "escapestudios/symfony2-coding-standard": "^3.11",
         "phpunit/phpunit": "^9.3.8"
     },
-    "repositories": [
-        {
-            "type": "path",
-            "url": "/home/kate/workspace/axioma/settings-core-bundle"
-        }
-    ],
     "suggest": {
         "doctrine/doctrine-fixtures-bundle": "Allow to populate settings using PHP file. See example in FixtureExample/LoadSetting.php",
         "doctrine/mongodb-odm": "Allow using MongoDB to store settings. Additionally doctrine/mongodb-odm-bundle is required.",
@@ -54,7 +48,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-master": "5.x-dev"
+            "dev-master": "6.x-dev"
         }
     },
 

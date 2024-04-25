@@ -3,6 +3,7 @@
 namespace Axioma\SettingsBundle\DependencyInjection;
 
 use Axioma\SettingsBundle\Admin\Extension\SettingsAdminMongoDBExtension;
+use Axioma\SettingsCoreBundle\DependencyInjection\SettingsCoreExtension;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
@@ -18,7 +19,7 @@ class SettingCompilerPass implements CompilerPassInterface
     public function process(ContainerBuilder $container)
     {
         $config = $this->extension->getConfig();
-        $coreConfig = $container->getExtension('settings_core')->getConfig();
+        $coreConfig = $container->getExtension(SettingsCoreExtension::ALIAS)->getConfig();
         $sonataAdminDef = $container->getDefinition('axioma.settings.admin.settings');
         $sonataAdminDef->setArgument(1, $coreConfig['class']);
         $sonataAdminDef->addMethodCall(
