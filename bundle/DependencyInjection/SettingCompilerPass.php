@@ -19,7 +19,7 @@ class SettingCompilerPass implements CompilerPassInterface
     public function process(ContainerBuilder $container)
     {
         $config = $this->extension->getConfig();
-        $coreConfig = $container->getExtension(SettingsCoreExtension::ALIAS)->getConfig();
+        $coreConfig = $container->getExtension(SettingsCoreExtension::ALIAS)->getConfig($container->getExtensionConfig(SettingsCoreExtension::ALIAS));
         $sonataAdminDef = $container->getDefinition('axioma.settings.admin.settings');
         $sonataAdminDef->setArgument(1, $coreConfig['class']);
         $sonataAdminDef->addMethodCall(
