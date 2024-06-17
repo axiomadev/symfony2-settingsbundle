@@ -18,8 +18,6 @@
         <exclude name="Symfony.Functions.Arguments.Invalid" />
     </rule>
 
-    <file>.</file>
-
-    <exclude-pattern>Tests</exclude-pattern>
-    <exclude-pattern>vendor</exclude-pattern>
+    <file>bundle</file>
+    <file>bundle-tests</file>
 </ruleset>

@@ -14,17 +14,13 @@
 
     <testsuites>
         <testsuite name="Axioma SettingsBundle Test Suite">
-            <directory>./Tests/</directory>
+            <directory>bundle-tests</directory>
         </testsuite>
     </testsuites>
 
-    <coverage>
+    <coverage processUncoveredFiles="false">
         <include>
-            <directory>./</directory>
+            <directory suffix=".php">bundle</directory>
         </include>
-        <exclude>
-            <directory>./Tests</directory>
-            <directory>./vendor</directory>
-        </exclude>
     </coverage>
 </phpunit>

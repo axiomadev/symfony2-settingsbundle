@@ -2,7 +2,6 @@
 
 namespace Axioma\SettingsBundle\DependencyInjection;
 
-use Axioma\SettingsBundle\Admin\Extension\SettingsAdminORMExtension;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader;
@@ -28,14 +27,6 @@ class SettingsExtension extends Extension
 
         $loader = new Loader\YamlFileLoader($container, new FileLocator(__DIR__.'/../config'));
         $loader->load('services.yml');
-
-        $container
-            ->register(
-                'axioma.settings.admin.extension.orm',
-                SettingsAdminORMExtension::class
-            )
-            ->addTag('sonata.admin.extension', array('target' => 'axioma.settings.admin.settings'))
-            ->setPublic(false);
     }
 
     public function getConfig(): array

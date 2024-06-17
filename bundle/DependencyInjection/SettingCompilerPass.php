@@ -3,6 +3,7 @@
 namespace Axioma\SettingsBundle\DependencyInjection;
 
 use Axioma\SettingsBundle\Admin\Extension\SettingsAdminMongoDBExtension;
+use Axioma\SettingsBundle\Admin\Extension\SettingsAdminORMExtension;
 use Axioma\SettingsCoreBundle\DependencyInjection\SettingsCoreExtension;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -29,16 +30,22 @@ class SettingCompilerPass implements CompilerPassInterface
                 $config['allow_delete'],
                 $config['allow_edit_key'],
                 $config['allow_delete_system'],
-                $config['allow_edit_key_system']
+                $config['allow_edit_key_system'],
             ]
         );
         list($sonataAdminTag) = $sonataAdminDef->getTag('sonata.admin');
         $sonataAdminTag['group'] = $config['group'];
         $sonataAdminTag['label'] = $config['label'];
 
-        if ($coreConfig['manager_type'] == 'odm') {
-            $container->removeDefinition('axioma.settings.admin.extension.orm');
-
+        if ('orm' === $coreConfig['manager_type']) {
+            $container
+                ->register(
+                    'axioma.settings.admin.extension.orm',
+                    SettingsAdminORMExtension::class
+                )
+                ->addTag('sonata.admin.extension', array('target' => 'axioma.settings.admin.settings'))
+                ->setPublic(false);
+        } elseif ('odm' === $coreConfig['manager_type']) {
             $container
                 ->register(
                     'axioma.settings.admin.extension.odm',

@@ -99,7 +99,8 @@ class SettingsAdmin extends AbstractAdmin
     protected function configureListFields(ListMapper $list): void
     {
         $list
-            ->add('key',
+            ->add(
+                'key',
                 null,
                 array(
                     'accessor' => 'getKey',

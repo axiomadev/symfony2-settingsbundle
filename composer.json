@@ -10,8 +10,11 @@
             "homepage": "https://www.axiomadev.com"
         }
     ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
     "require": {
         "php": "^7.4 || ^8.0",
+        "axioma/settings-core-bundle": "^6.0",
         "doctrine/common": ">2.2",
         "psr/cache": "^1.0|^2.0",
         "sonata-project/admin-bundle": "^4.0",
@@ -20,8 +23,7 @@
         "symfony/dependency-injection": "^5.1",
         "symfony/doctrine-bridge": "^5.1",
         "symfony/http-kernel": "^5.1",
-        "symfony/validator": "^5.1",
-        "axioma/settings-core-bundle": "@dev"
+        "symfony/validator": "^5.1"
     },
     "require-dev": {
         "escapestudios/symfony2-coding-standard": "^3.11",
@@ -35,15 +37,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Axioma\\SettingsBundle\\": "bundle"
-        },
-        "exclude-from-classmap": [
-            "/Tests/"
-        ]
+            "Axioma\\SettingsBundle\\": "bundle/"
+        }
     },
     "autoload-dev": {
         "psr-4": {
-            "Axioma\\SettingsBundle\\Tests": "/Tests/"
+            "Axioma\\SettingsBundle\\Tests\\": "bundle-tests/"
         }
     },
     "extra": {
@@ -51,6 +50,10 @@
             "dev-master": "6.x-dev"
         }
     },
-
-    "minimum-stability": "stable"
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://packages.axioma.lv"
+        }
+    ]
 }
