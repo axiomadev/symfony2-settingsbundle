@@ -2,9 +2,9 @@
 
 namespace Axioma\SettingsBundle\Admin;
 
+use Axioma\SettingsCore\Core\SettingsReaderInterface;
 use Axioma\SettingsCore\Model\SettingInterface;
 use Axioma\SettingsCoreBundle\Entity\Setting;
-use Psr\Container\ContainerInterface;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
@@ -29,8 +29,9 @@ class SettingsAdmin extends AbstractAdmin
     protected $allowEditKey = true;
     protected $allowDeleteSystem = false;
     protected $allowEditKeySystem = true;
+    protected $useFosCkEditor = false;
 
-    private ContainerInterface $container;
+    private SettingsReaderInterface $settingsReader;
 
     public function setPermissions($allowCreate, $allowDelete, $allowEditKey, $allowDeleteSystem, $allowEditKeySystem): void
     {
@@ -41,9 +42,14 @@ class SettingsAdmin extends AbstractAdmin
         $this->allowEditKeySystem = $allowEditKeySystem;
     }
 
-    public function setContainer(ContainerInterface $container): void
+    public function setSettingsReader(SettingsReaderInterface $settingsReader): void
     {
-        $this->container = $container;
+        $this->settingsReader = $settingsReader;
+    }
+
+    public function useFosCkEditor(): void
+    {
+        $this->useFosCkEditor = true;
     }
 
     public function getIcon(): string
@@ -70,6 +76,7 @@ class SettingsAdmin extends AbstractAdmin
      */
     public function preRemove(object $object): void
     {
+        /** @var $object Setting */
         if (!$this->canDelete($object)) {
             throw new AccessDeniedException();
         }
@@ -81,7 +88,7 @@ class SettingsAdmin extends AbstractAdmin
     public function preUpdate(object $object): void
     {
         /** @var $object Setting */
-        $this->container->get('axioma.settings.reader')->invalidateCache($object->getKey());
+        $this->settingsReader->invalidateCache($object->getKey());
     }
 
     /**
@@ -162,7 +169,7 @@ class SettingsAdmin extends AbstractAdmin
         switch ($type) {
             case 'wysiwyg':
                 // support IvoryCKEditorBundle
-                if ($this->getConfigurationPool()->getContainer()->has('ivory_ck_editor.form.type')) {
+                if ($this->useFosCkEditor) {
                     $form->add(
                         'value',
                         'ckeditor',

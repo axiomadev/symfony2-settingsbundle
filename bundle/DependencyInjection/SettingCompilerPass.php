@@ -33,9 +33,14 @@ class SettingCompilerPass implements CompilerPassInterface
                 $config['allow_edit_key_system'],
             ]
         );
+        if ($container->has('fos_ck_editor.form.type')) {
+            $sonataAdminDef->addMethodCall('useFosCkEditor');
+        }
         list($sonataAdminTag) = $sonataAdminDef->getTag('sonata.admin');
         $sonataAdminTag['group'] = $config['group'];
         $sonataAdminTag['label'] = $config['label'];
+        $sonataAdminDef->clearTag('sonata.admin');
+        $sonataAdminDef->addTag('sonata.admin', $sonataAdminTag);
 
         if ('orm' === $coreConfig['manager_type']) {
             $container
@@ -56,8 +61,5 @@ class SettingCompilerPass implements CompilerPassInterface
 
             $sonataAdminTag['manager_type'] = 'doctrine_mongodb';
         }
-
-        $sonataAdminDef->clearTag('sonata.admin');
-        $sonataAdminDef->addTag('sonata.admin', $sonataAdminTag);
     }
 }
