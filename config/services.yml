@@ -1,0 +1,8 @@
+services:
+    axioma.settings.admin.settings:
+        class: Axioma\SettingsBundle\Admin\SettingsAdmin
+        arguments: [~, ~, ~]
+        calls:
+            - [setSettingsReader, ['@axioma.settings.reader']]
+        tags:
+            - { name: sonata.admin, manager_type: orm, group: admin.settings.group, label: admin.settings.label }

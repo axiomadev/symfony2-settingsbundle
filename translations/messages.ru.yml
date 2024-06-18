@@ -1,0 +1,6 @@
+admin.settings.key: 'Ключ'
+admin.settings.value: 'Значение'
+admin.settings.description: 'Описание'
+admin.settings.type: 'Тип'
+admin.settings.group: 'Сервисы'
+admin.settings.label: 'Настройки'

@@ -1,0 +1,6 @@
+admin.settings.key: 'Key'
+admin.settings.value: 'Value'
+admin.settings.description: 'Description'
+admin.settings.type: 'Type'
+admin.settings.group: 'Services'
+admin.settings.label: 'Settings'
