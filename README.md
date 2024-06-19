@@ -31,10 +31,8 @@ Prerequisites
 3. Download SettingsBundle via composer
 4. Enable the Bundle
 5. Install assets
-6. (Optionally) Change group for sonata dashboard
-7. (Optionally) Change label for sonata dashboard
-8. (Optionally) Enable lock protection 
-9. Config
+6. (Optionally) Configure the bundle
+7. (Optionally) Enable lock protection
 
 ***
 
@@ -73,6 +71,10 @@ composer update axioma/settings-bundle
 new Axioma\SettingsBundle\SettingsBundle(),
 ```
 
+Proceed with the installation of the
+[SettingsCoreBundle](https://lab.axioma.lv/symfony2/settings-core-bundle) as well,
+as it is required by this bundle.
+
 For MongoDB installation, the line above should be placed before  
 `new Sonata\AdminBundle\SonataAdminBundle()` expression.  
 This is because of compiler pass priority issue.
@@ -83,19 +85,32 @@ This is because of compiler pass priority issue.
 php app/console assets:install web --symlink
 ```
 
-#### 6. (Optionally) Add parameter to your services.yml
+#### 6. (Optionally) Configure the bundle
+
+Here are all the available parameters and their default values.
+Put the necessary configuration in `config/packages/axioma_settings.yaml` to keep them under version control.
 
 ```yaml
-axioma.settings.admin.group: 'Services'
+# config/packages/axioma_settings.yaml
+axioma_settings_admin:
+  group: services
+  label: Settings
+  # Ability to add new Setting
+  allow_create: true
+  # Ability to delete the Setting added by a user
+  allow_delete: true
+  # Ability to change the key of Setting added by a user
+  allow_edit_key: true
+  # Ability to delete the system Setting
+  allow_delete_system: false
+  # Ability to change the key of a system Setting
+  allow_edit_key_system: false
+
+axioma_settings_core:
+  # configure the SettingsCoreBundle as needed
 ```
 
-#### 7. (Optionally) Add parameter to your services.yml
-
-```yaml
-axioma.settings.admin.label: 'Settings'
-```
-
-#### 8. (Optionally) Enable lock protection
+#### 7. (Optionally) Enable lock protection
 
 Setting entity supports optimistic locking.
 You can enable lock protection if you use SonataDoctrineORMAdminBundle.
@@ -105,24 +120,4 @@ You can enable lock protection if you use SonataDoctrineORMAdminBundle.
 sonata_admin:
     options:
         lock_protection: true
-```
-
-#### 9. Config
-
-Here is all available parameters and their default values.  
- Put parameters in config.yml in order to keep them under version control. 
-
-``` yaml
-    axioma.settings.admin.group: 'Сервисы'
-    axioma.settings.admin.label: 'Настройки'
-    # Ability to add new Setting.
-    axioma.settings.allow_create: true
-    # Ability to delete setting added by user.
-    axioma.settings.allow_delete: true
-    # Ability to change key of setting added by user.
-    axioma.settings.allow_edit_key: true
-    # Ability to delete system setting.
-    axioma.settings.allow_delete_system: false
-    # Ability to change key of system setting.
-    axioma.settings.allow_edit_key_system: false
 ```
