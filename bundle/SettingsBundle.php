@@ -4,6 +4,7 @@ namespace Axioma\SettingsBundle;
 
 use Axioma\SettingsBundle\DependencyInjection\SettingCompilerPass;
 use Axioma\SettingsBundle\DependencyInjection\SettingsExtension;
+use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
@@ -16,7 +17,7 @@ class SettingsBundle extends Bundle
         $extension = $this->getContainerExtension();
 
         if ($extension instanceof SettingsExtension) {
-            $container->addCompilerPass(new SettingCompilerPass($extension));
+            $container->addCompilerPass(new SettingCompilerPass($extension), PassConfig::TYPE_BEFORE_OPTIMIZATION, 100);
         }
     }
 
