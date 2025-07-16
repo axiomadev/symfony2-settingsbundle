@@ -17,7 +17,7 @@ class SettingCompilerPass implements CompilerPassInterface
         $this->extension = $extension;
     }
 
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $config = $this->extension->getConfig();
         $coreConfig = $container->getExtension(SettingsCoreExtension::ALIAS)->getConfig($container->getExtensionConfig(SettingsCoreExtension::ALIAS));
@@ -36,7 +36,7 @@ class SettingCompilerPass implements CompilerPassInterface
         if ($container->has('fos_ck_editor.form.type')) {
             $sonataAdminDef->addMethodCall('useFosCkEditor');
         }
-        list($sonataAdminTag) = $sonataAdminDef->getTag('sonata.admin');
+        [$sonataAdminTag] = $sonataAdminDef->getTag('sonata.admin');
         $sonataAdminTag['group'] = $config['group'];
         $sonataAdminTag['label'] = $config['label'];
         $sonataAdminDef->clearTag('sonata.admin');
@@ -48,7 +48,7 @@ class SettingCompilerPass implements CompilerPassInterface
                     'axioma.settings.admin.extension.orm',
                     SettingsAdminORMExtension::class
                 )
-                ->addTag('sonata.admin.extension', array('target' => 'axioma.settings.admin.settings'))
+                ->addTag('sonata.admin.extension', ['target' => 'axioma.settings.admin.settings'])
                 ->setPublic(false);
         } elseif ('odm' === $coreConfig['manager_type']) {
             $container
@@ -56,7 +56,7 @@ class SettingCompilerPass implements CompilerPassInterface
                     'axioma.settings.admin.extension.odm',
                     SettingsAdminMongoDBExtension::class
                 )
-                ->addTag('sonata.admin.extension', array('target' => 'axioma.settings.admin.settings'))
+                ->addTag('sonata.admin.extension', ['target' => 'axioma.settings.admin.settings'])
                 ->setPublic(false);
 
             $sonataAdminTag['manager_type'] = 'doctrine_mongodb';

@@ -2,4 +2,4 @@ test:
     script:
         - composer install -n --optimize-autoloader --no-progress
         - phpcs
-        - phpunit
+        - vendor/bin/phpunit

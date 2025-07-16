@@ -62,7 +62,7 @@ class SettingsAdmin extends AbstractAdmin
      */
     public function configureBatchActions(array $actions): array
     {
-        return array();
+        return [];
     }
 
     public function canDelete(SettingInterface $object): bool
@@ -109,37 +109,37 @@ class SettingsAdmin extends AbstractAdmin
             ->add(
                 'key',
                 null,
-                array(
+                [
                     'accessor' => 'getKey',
                     'label'    => 'admin.settings.key',
                     'sortable' => false,
-                )
+                ]
             )
             ->add(
                 'value',
                 null,
-                array(
+                [
                     'label'    => 'admin.settings.value',
                     'sortable' => false,
-                )
+                ]
             )
             ->add(
                 'description',
                 null,
-                array(
+                [
                     'label'    => 'admin.settings.description',
                     'sortable' => false,
-                )
+                ]
             )
             ->add(
                 ListMapper::NAME_ACTIONS,
                 null,
-                array(
-                    'actions' => array(
-                        'edit'   => array(),
-                        'delete' => array('template' => '@Settings/CRUD/list__action_delete.html.twig'),
-                    ),
-                )
+                [
+                    'actions' => [
+                        'edit'   => [],
+                        'delete' => ['template' => '@Settings/CRUD/list__action_delete.html.twig'],
+                    ],
+                ]
             );
     }
 
@@ -154,14 +154,14 @@ class SettingsAdmin extends AbstractAdmin
         $canEditKey = !$subject->getId()
             || $this->allowEditKey && !$subject->getIsSystem()
             || $this->allowEditKeySystem && $subject->getIsSystem();
-        $keyAttr = $canEditKey ? array() : array('readonly' => 'readonly');
+        $keyAttr = $canEditKey ? [] : ['readonly' => 'readonly'];
         $form->add(
             'key',
             TextType::class,
-            array(
+            [
                 'label' => 'admin.settings.key',
                 'attr'  => $keyAttr,
-            )
+            ]
         );
 
         // Add Value field
@@ -173,18 +173,18 @@ class SettingsAdmin extends AbstractAdmin
                     $form->add(
                         'value',
                         'ckeditor',
-                        array(
+                        [
                             'label' => 'admin.settings.value',
-                        )
+                        ]
                     );
                 } else {
                     $form->add(
                         'value',
                         'textarea',
-                        array(
+                        [
                             'label' => 'admin.settings.value',
-                            'attr'  => array('class' => 'ckeditor'),
-                        )
+                            'attr'  => ['class' => 'ckeditor'],
+                        ]
                     );
                 }
                 break;
@@ -193,9 +193,9 @@ class SettingsAdmin extends AbstractAdmin
                 $form->add(
                     'value',
                     IntegerType::class,
-                    array(
+                    [
                         'label' => 'admin.settings.value',
-                    )
+                    ]
                 );
                 break;
 
@@ -203,9 +203,9 @@ class SettingsAdmin extends AbstractAdmin
                 $form->add(
                     'value',
                     null,
-                    array(
+                    [
                         'label' => 'admin.settings.value',
-                    )
+                    ]
                 );
         }
 
@@ -213,10 +213,10 @@ class SettingsAdmin extends AbstractAdmin
         $form->add(
             'description',
             null,
-            array(
+            [
                 'label'    => 'admin.settings.description',
                 'required' => false,
-            )
+            ]
         );
 
         $form->add('type', HiddenType::class);
