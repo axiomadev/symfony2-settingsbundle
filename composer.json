@@ -15,8 +15,8 @@
     "require": {
         "php": "^7.4 || ^8.0",
         "axioma/settings-core-bundle": "^6.0",
-        "doctrine/common": ">2.2",
-        "psr/cache": "^1.0|^2.0",
+        "doctrine/common": "^2.2 || ^3.0",
+        "psr/cache": "^1 || ^2 || ^3",
         "sonata-project/admin-bundle": "^4.0",
         "symfony/cache": "^5.1",
         "symfony/config": "^5.1",
