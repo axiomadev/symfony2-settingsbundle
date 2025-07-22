@@ -1,5 +1,19 @@
+variables:
+    CRYPTOPSP_TAG: 5-13-x
+
+image: registry.axioma.lv/cryptopsp/skeleton/php.tests:${CRYPTOPSP_TAG}
+
+before_script:
+    - composer install -n --optimize-autoloader --no-progress
+
+test:style:
+    script:
+        - phpcs
+
+test:dependencies:
+    script:
+        - composer-require-checker check --ignore-parse-errors
+
 test:
     script:
-        - composer install -n --optimize-autoloader --no-progress
-        - phpcs
-        - phpunit
+        - vendor/bin/phpunit
