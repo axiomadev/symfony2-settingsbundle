@@ -13,21 +13,26 @@
     "minimum-stability": "dev",
     "prefer-stable": true,
     "require": {
-        "php": "^7.4 || ^8.0",
-        "axioma/settings-core-bundle": "^6.0",
-        "doctrine/common": ">2.2",
-        "psr/cache": "^1.0|^2.0",
-        "sonata-project/admin-bundle": "^4.0",
-        "symfony/cache": "^5.1",
-        "symfony/config": "^5.1",
-        "symfony/dependency-injection": "^5.1",
-        "symfony/doctrine-bridge": "^5.1",
-        "symfony/http-kernel": "^5.1",
-        "symfony/validator": "^5.1"
+        "php": "^8.3",
+        "axioma/settings-core-bundle": "^6.4",
+        "doctrine/common": "^2.20 || ^3.3",
+        "psr/cache": "^1 || ^2 || ^3",
+        "sonata-project/admin-bundle": "^4.18",
+        "symfony/cache": "^5.4 || ^6",
+        "symfony/config": "^5.4 || ^6",
+        "symfony/dependency-injection": "^5.4 || ^6",
+        "symfony/doctrine-bridge": "^5.4 || ^6",
+        "symfony/form": "^5.4 || ^6",
+        "symfony/http-kernel": "^5.4 || ^6",
+        "symfony/security-core": "^5.4 || ^6",
+        "symfony/validator": "^5.4 || ^6"
     },
     "require-dev": {
         "escapestudios/symfony2-coding-standard": "^3.11",
         "phpunit/phpunit": "^9.3.8"
+    },
+    "conflicts": {
+        "sonata-project/doctrine-orm-admin-bundle": "<4.16"
     },
     "suggest": {
         "doctrine/doctrine-fixtures-bundle": "Allow to populate settings using PHP file. See example in FixtureExample/LoadSetting.php",
