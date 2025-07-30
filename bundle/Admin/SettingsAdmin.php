@@ -20,8 +20,6 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
  */
 class SettingsAdmin extends AbstractAdmin
 {
-    protected $baseRouteName = 'settings';
-    protected $baseRoutePattern = 'settings';
     protected $classnameLabel = 'settings';
 
     protected $allowCreate = true;
@@ -32,6 +30,12 @@ class SettingsAdmin extends AbstractAdmin
     protected $useFosCkEditor = false;
 
     private SettingsReaderInterface $settingsReader;
+
+    public function __construct(SettingsReaderInterface $settingsReader)
+    {
+        $this->settingsReader = $settingsReader;
+        parent::__construct();
+    }
 
     public function setPermissions($allowCreate, $allowDelete, $allowEditKey, $allowDeleteSystem, $allowEditKeySystem): void
     {
@@ -89,6 +93,16 @@ class SettingsAdmin extends AbstractAdmin
     {
         /** @var $object Setting */
         $this->settingsReader->invalidateCache($object->getKey());
+    }
+
+    protected function generateBaseRoutePattern(bool $isChildAdmin = false): string
+    {
+        return 'settings';
+    }
+
+    protected function generateBaseRouteName(bool $isChildAdmin = false): string
+    {
+        return 'settings';
     }
 
     /**
